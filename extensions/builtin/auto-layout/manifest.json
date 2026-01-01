@@ -1,0 +1,46 @@
+{
+  "id": "meowthink.auto-layout",
+  "name": {
+    "en": "Auto Layout",
+    "zh": "自动布局"
+  },
+  "version": "1.0.0",
+  "description": {
+    "en": "Automatically arrange nodes in tree, radial, or grid layouts",
+    "zh": "自动将节点排列为树形、放射状或网格布局"
+  },
+  "usage": {
+    "en": "Use Ctrl+K and search 'layout'. Choose from tree (hierarchical), radial (circular), grid (rows/columns), or compact layouts.",
+    "zh": "Ctrl+K 搜索「布局」。支持：树形布局（层级结构）、放射布局（圆形展开）、网格布局（行列排列）、紧凑布局（最小空间）。自动整理所有节点位置。"
+  },
+  "author": "MeowThink Team",
+  "category": "builtin",
+  "main": "index.ts",
+  "activationEvents": ["*"],
+  "contributes": {
+    "commands": [
+      {
+        "command": "autoLayout.treeLayout",
+        "title": { "en": "Tree Layout", "zh": "树形布局" },
+        "icon": "git-branch"
+      },
+      {
+        "command": "autoLayout.radialLayout",
+        "title": { "en": "Radial Layout", "zh": "放射布局" },
+        "icon": "target"
+      },
+      {
+        "command": "autoLayout.gridLayout",
+        "title": { "en": "Grid Layout", "zh": "网格布局" },
+        "icon": "grid"
+      },
+      {
+        "command": "autoLayout.compactLayout",
+        "title": { "en": "Compact Layout", "zh": "紧凑布局" },
+        "icon": "minimize-2"
+      }
+    ]
+  },
+  "permissions": ["nodes"],
+  "engines": { "meowthink": ">=0.56.0" }
+}

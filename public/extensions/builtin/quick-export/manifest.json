@@ -1,0 +1,47 @@
+{
+  "id": "meowthink.quick-export",
+  "name": {
+    "en": "Quick Export",
+    "zh": "快速导出"
+  },
+  "version": "1.0.0",
+  "description": {
+    "en": "Export mindmap as PNG, JSON, or Markdown with one click",
+    "zh": "一键导出脑图为 PNG、JSON 或 Markdown 格式"
+  },
+  "author": "MeowThink Team",
+  "category": "builtin",
+  "main": "index.ts",
+  "activationEvents": ["*"],
+  "contributes": {
+    "commands": [
+      {
+        "command": "quickExport.exportJSON",
+        "title": {
+          "en": "Export as JSON",
+          "zh": "导出为 JSON"
+        },
+        "icon": "file-json"
+      },
+      {
+        "command": "quickExport.exportMarkdown",
+        "title": {
+          "en": "Export as Markdown",
+          "zh": "导出为 Markdown"
+        },
+        "icon": "file-text"
+      }
+    ],
+    "toolbar": [
+      {
+        "command": "quickExport.exportJSON",
+        "icon": "download",
+        "order": 100
+      }
+    ]
+  },
+  "permissions": ["nodes", "cables", "clipboard"],
+  "engines": {
+    "meowthink": ">=0.56.0"
+  }
+}

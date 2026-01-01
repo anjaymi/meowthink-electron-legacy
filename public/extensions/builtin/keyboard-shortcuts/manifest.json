@@ -1,0 +1,54 @@
+{
+  "id": "meowthink.keyboard-shortcuts",
+  "name": {
+    "en": "Keyboard Shortcuts",
+    "zh": "快捷键系统"
+  },
+  "version": "1.0.0",
+  "description": {
+    "en": "Customizable keyboard shortcuts for common operations",
+    "zh": "可自定义的快捷键，支持创建、删除、复制、粘贴、撤销等操作"
+  },
+  "author": "MeowThink Team",
+  "category": "builtin",
+  "main": "index.ts",
+  "activationEvents": ["*"],
+  "contributes": {
+    "commands": [
+      {
+        "command": "shortcuts.createNode",
+        "title": { "en": "Create Node", "zh": "创建节点" },
+        "shortcut": "Shift+A"
+      },
+      {
+        "command": "shortcuts.deleteSelected",
+        "title": { "en": "Delete Selected", "zh": "删除选中" },
+        "shortcut": "X"
+      },
+      {
+        "command": "shortcuts.copy",
+        "title": { "en": "Copy", "zh": "复制" },
+        "shortcut": "Ctrl+C"
+      },
+      {
+        "command": "shortcuts.paste",
+        "title": { "en": "Paste", "zh": "粘贴" },
+        "shortcut": "Ctrl+V"
+      },
+      {
+        "command": "shortcuts.undo",
+        "title": { "en": "Undo", "zh": "撤销" },
+        "shortcut": "Ctrl+Z"
+      },
+      {
+        "command": "shortcuts.redo",
+        "title": { "en": "Redo", "zh": "重做" },
+        "shortcut": "Ctrl+Shift+Z"
+      }
+    ]
+  },
+  "permissions": ["nodes", "storage"],
+  "engines": {
+    "meowthink": ">=0.56.0"
+  }
+}

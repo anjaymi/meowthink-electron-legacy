@@ -1,0 +1,1259 @@
+
+/* ==========================================================================
+   THEME: LAB (SCIENTIFIC WHITE)
+   ========================================================================== */
+
+[data-theme="lab"] {
+    /* Override Global Variables for Light Mode */
+    --ef-bg-main: #FFFFFF;
+    --ef-bg-panel: #F5F5F5;
+    --ef-bg-deep: #E5E5E5;
+    
+    --ef-border-light: #E0E0E0;
+    --ef-border-heavy: #CCCCCC;
+    
+    --ef-text-primary: #111111;
+    --ef-text-secondary: #555555;
+    --ef-text-muted: #888888;
+    
+    --ef-accent-primary: #FF4400; /* Red-Orange */
+}
+
+/* Map Toolbar (Top Center - Centered in Stage) */
+[data-theme="lab"] .map-toolbar {
+    position: fixed;
+    top: 20px;
+    left: calc(50% + 131px); /* Center relative to stage (Sidebar 260px + Border) */
+    transform: translateX(-50%);
+    z-index: 2000;
+    
+    background: #f5f5f5; /* Match Sidebar/Bottom Bar */
+    border: 1px solid #ccc;
+    padding: 6px;
+    border-radius: 4px; /* Slightly more rounded */
+    box-shadow: 
+        inset 1px 1px 0 rgba(255,255,255,0.8),
+        inset -1px -1px 0 rgba(0,0,0,0.05),
+        0 4px 10px rgba(0,0,0,0.1);
+    display: flex;
+    gap: 4px;
+    box-sizing: border-box;
+    transition: left 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    color: #333; /* Ensure text is visible on light background */
+}
+
+[data-theme="lab"][data-sidebar="collapsed"] .map-toolbar {
+    left: 50%;
+}
+
+[data-theme="lab"] .map-tool {
+    border-radius: 3px;
+    color: #444;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+}
+
+[data-theme="lab"] .map-tool:hover {
+    background: #E0E0E0;
+    border-color: #BBB;
+    color: #000;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+[data-theme="lab"] .map-tool.active {
+    background: #FF4400; /* Lab Orange */
+    color: white;
+    border-color: #CC3300;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+}
+
+/* Hint Bar (Bottom) */
+[data-theme="lab"] .hint-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0; /* Changed from 260px to 0 to sit under sidebar visually if needed */
+    right: 0;
+    z-index: 5; /* Lower than sidebar (usually 10+) */
+    
+    background: #f5f5f5; /* Light Gray to match Sidebar Header */
+    border-top: 1px solid #ccc;
+    color: #333;
+    font-family: var(--font-code);
+    font-size: 11px;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px 0 280px; /* Left padding accommodates sidebar width (260px) + gap */
+    height: 32px;
+    box-sizing: border-box;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.05);
+    transition: padding-left 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Lab Main Stage Background Override */
+[data-theme="lab"] .main-stage {
+    background-color: #F0F0F0 !important;
+    background-image: 
+        radial-gradient(circle at 1px 1px, #CCC 1px, transparent 0) !important;
+    background-size: 20px 20px !important;
+    /* Ensure no other layers block this */
+    position: relative;
+    z-index: 1;
+}
+
+/* Ensure global override for Lab */
+body[data-theme="lab"] {
+    background-color: #F0F0F0 !important;
+}
+
+[data-theme="lab"][data-sidebar="collapsed"] .hint-bar {
+    padding-left: 20px;
+}
+
+/* Window Controls (Top Right) */
+[data-theme="lab"] .window-controls {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 3000;
+    display: flex;
+    gap: 0;
+    background: #e8e8e8;
+    border-bottom: 1px solid #ccc;
+    border-left: 1px solid #ccc;
+    border-radius: 0 0 0 6px; /* Slightly larger curve */
+    padding: 0;
+    box-shadow: -2px 2px 5px rgba(0,0,0,0.05);
+    overflow: hidden; /* Clip hover states */
+}
+
+/* AI Configuration Modal Fixes - High Contrast for Lab Theme */
+[data-theme="lab"] .modal-box {
+    background-color: #f5f5f5 !important;
+    border: 1px solid #bbb !important;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15) !important;
+}
+[data-theme="lab"] .modal-header {
+    background: #e5e5e5 !important;
+    border-bottom: 1px solid #ccc !important;
+}
+[data-theme="lab"] .modal-title,
+[data-theme="lab"] .modal-close {
+    color: #333 !important;
+}
+[data-theme="lab"] .setting-label {
+    color: #555 !important;
+    font-weight: 600;
+}
+[data-theme="lab"] .n-input, 
+[data-theme="lab"] select.n-input {
+    background: #fff !important;
+    border: 2px solid #ccc !important;
+    color: #333 !important;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+}
+[data-theme="lab"] .n-input:focus {
+    border-color: var(--ef-accent-primary) !important;
+    background: #fff !important;
+}
+
+[data-theme="lab"] .win-btn {
+    width: 40px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-size: 16px; /* Icon size */
+    transition: all 0.1s;
+}
+
+[data-theme="lab"] .win-btn:hover {
+    background: #d0d0d0;
+    color: #000;
+}
+
+[data-theme="lab"] .win-btn.close:hover {
+    background: #ff4400;
+    color: #fff;
+}
+
+/* --- MODAL OVERRIDES --- */
+[data-theme="lab"] .modal-box {
+    background: #f5f5f5 !important; /* System Settings Background */
+    border: 1px solid #999;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15), 0 0 0 1px #FFF inset;
+}
+
+[data-theme="lab"] .modal-header {
+    background: #e8e8e8;
+    border-bottom: 1px solid #ccc;
+    color: #111;
+}
+
+[data-theme="lab"] .modal-close {
+    color: #555;
+}
+[data-theme="lab"] .modal-close:hover {
+    color: #FF4400;
+    background: rgba(0,0,0,0.05);
+}
+
+/* Command Palette Specifics */
+[data-theme="lab"] [cmdk-root] {
+    background: #f5f5f5 !important;
+    border: 1px solid #999 !important;
+}
+
+[data-theme="lab"] [cmdk-input] {
+    color: #111 !important;
+    caret-color: #FF4400;
+}
+
+[data-theme="lab"] [cmdk-item] {
+    color: #333 !important;
+}
+
+[data-theme="lab"] [cmdk-item][data-selected="true"] {
+    background: #FF4400 !important;
+    color: #FFF !important;
+}
+
+/* Buttons */
+[data-theme="lab"] .btn {
+    background: #D0D0D0;
+    border: 1px solid #BBB;
+    color: #333;
+    font-family: var(--font-code);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+[data-theme="lab"] .btn:hover {
+    background: #E0E0E0;
+    color: #000;
+    border-color: #999;
+}
+
+[data-theme="lab"] .btn.primary,
+[data-theme="lab"] .btn-primary {
+    background: #FF4400;
+    color: #FFF;
+    border-color: #CC3300;
+    font-weight: 700;
+}
+[data-theme="lab"] .btn.primary:hover,
+[data-theme="lab"] .btn-primary:hover {
+    background: #FF5500;
+    box-shadow: 0 2px 5px rgba(255, 68, 0, 0.3);
+}
+
+[data-theme="lab"] .btn.disabled,
+[data-theme="lab"] .btn[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #CCC;
+    color: #888;
+}
+
+/* Settings & Data Manager Modal Overrides */
+[data-theme="lab"] .tab-header {
+    background: rgba(0,0,0,0.05); /* Lighter background for tabs */
+    border-bottom-color: #BBB;
+}
+
+[data-theme="lab"] .tab-item {
+    color: #666;
+}
+[data-theme="lab"] .tab-item.active {
+    color: #FF4400;
+    border-bottom-color: #FF4400;
+}
+[data-theme="lab"] .tab-item:hover {
+    color: #111;
+}
+
+[data-theme="lab"] .setting-label {
+    color: #111;
+}
+[data-theme="lab"] .setting-desc {
+    color: #555;
+}
+
+[data-theme="lab"] .toggle-group {
+    background: #D0D0D0;
+    border-color: #BBB;
+}
+[data-theme="lab"] .toggle-btn {
+    color: #555;
+}
+[data-theme="lab"] .toggle-btn.active {
+    background: #E0E0E0;
+    color: #FF4400;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+[data-theme="lab"] .n-input {
+    background: #FFF;
+    border: 1px solid #CCC;
+    color: #111;
+    box-shadow: inset 2px 2px 5px rgba(0,0,0,0.05);
+}
+
+[data-theme="lab"] .tag-pill {
+    background: #FFF;
+    border: 1px solid #CCC;
+    color: #333;
+}
+[data-theme="lab"] .tag-pill span {
+    border-left-color: #EEE !important;
+}
+
+/* Data Manager Specifics */
+[data-theme="lab"] .dm-card {
+    background: #F0F0F0;
+    border-color: #BBB;
+    color: #111;
+}
+[data-theme="lab"] .dm-card:hover {
+    border-color: #FF4400;
+    background: #FFF;
+}
+[data-theme="lab"] .dm-stat-label {
+    color: #666;
+}
+[data-theme="lab"] .dm-stat-val {
+    color: #111;
+}
+
+[data-theme="lab"] .drop-zone {
+    background: #D0D0D0;
+    border-color: #999;
+    color: #555;
+}
+[data-theme="lab"] .drop-zone:hover {
+    background: #E0E0E0;
+    border-color: #FF4400;
+    color: #111;
+}
+
+/* AIGenerateModal Specifics */
+[data-theme="lab"] .chat-bubble.user {
+    background: #D0D0D0;
+    color: #111;
+    border: 1px solid #BBB;
+    box-shadow: inset 1px 1px 0 #FFF;
+}
+
+[data-theme="lab"] .chat-bubble.ai {
+    background: #E8E8E8;
+    color: #111;
+    border: 1px solid #BBB;
+    font-family: var(--font-code);
+}
+
+[data-theme="lab"] .chat-input-area {
+    background: #F0F0F0;
+    border-top: 1px solid #BBB;
+}
+
+[data-theme="lab"] .chat-input {
+    background: #FFF;
+    border: 1px solid #CCC;
+    color: #111;
+    box-shadow: inset 2px 2px 5px rgba(0,0,0,0.05);
+}
+
+/* AI Terminal Modal - 完整样式 */
+[data-theme="lab"] .ai-terminal-modal {
+    background: #f5f5f5 !important;
+    border: 1px solid #999 !important;
+    color: #111 !important;
+}
+[data-theme="lab"] .ai-terminal-modal .modal-header {
+    background: #e8e8e8 !important;
+    border-bottom: 1px solid #ccc !important;
+}
+[data-theme="lab"] .ai-input-area {
+    background: #e8e8e8 !important;
+    border-top: 1px solid #BBB !important;
+}
+/* AI 终端内所有文字颜色 */
+[data-theme="lab"] .ai-terminal-modal .ai-input-area span,
+[data-theme="lab"] .ai-terminal-modal .ai-input-area div {
+    color: #333 !important;
+}
+/* AI 终端内下拉框 */
+[data-theme="lab"] .ai-terminal-modal select.n-input,
+[data-theme="lab"] .ai-terminal-modal select {
+    background: #FFF !important;
+    border: 1px solid #CCC !important;
+    color: #111 !important;
+}
+[data-theme="lab"] .ai-terminal-modal select option {
+    background: #FFF !important;
+    color: #111 !important;
+}
+[data-theme="lab"] .ai-terminal-modal textarea.n-input {
+    background: #FFF !important;
+    border: 1px solid #CCC !important;
+    color: #111 !important;
+}
+[data-theme="lab"] .ai-terminal-modal .btn {
+    background: #E0E0E0 !important;
+    border: 1px solid #BBB !important;
+    color: #333 !important;
+}
+[data-theme="lab"] .ai-terminal-modal .btn:hover {
+    background: #E8E8E8 !important;
+    color: #000 !important;
+}
+[data-theme="lab"] .ai-terminal-modal .btn.primary {
+    background: #FF4400 !important;
+    color: #FFF !important;
+    border: 1px solid #CC3300 !important;
+}
+[data-theme="lab"] .ai-terminal-modal .btn.primary:hover {
+    background: #FF5500 !important;
+}
+
+/* ... (Animations omitted for brevity, keeping file clean) ... */
+@keyframes labLedPulse { 0% { box-shadow: 0 0 4px #FF4400; opacity: 1; } 50% { box-shadow: 0 0 1px #FF4400; opacity: 0.6; } 100% { box-shadow: 0 0 4px #FF4400; opacity: 1; } }
+@keyframes labScanline { 0% { background-position: 0 0; } 100% { background-position: 0 100%; } }
+
+/* Sidebar Container */
+[data-theme="lab"] .sidebar {
+    background: #f5f5f5; /* Match Bottom Bar */
+    border-right: 1px solid #ccc;
+    box-shadow: inset -1px 0 0 rgba(255,255,255,0.5);
+}
+
+/* Sidebar Toggle Tab Override */
+[data-theme="lab"] .sidebar-toggle-tab {
+    background: #f5f5f5; /* Match sidebar background */
+    border: 1px solid #ccc;
+    border-left: none;
+    color: #333; /* Dark arrow */
+}
+
+/* Sidebar App Title Override */
+[data-theme="lab"] .app-title {
+    color: #111; /* Dark/Black text */
+    text-shadow: 0 1px 0 rgba(255,255,255,0.5); /* Etched effect */
+}
+
+[data-theme="lab"] .app-sub {
+    color: #555; /* Darker subtitle */
+}
+[data-theme="lab"] .app-sub.mode-trigger:hover { background: rgba(255,68,0,0.1); }
+[data-theme="lab"] .app-sub .mode-display { color: #FF4400; }
+
+/* Sidebar Header */
+[data-theme="lab"] .sidebar-header {
+    background: #e8e8e8; /* Slightly darker header */
+    border-bottom: 1px solid #ccc;
+    color: #333;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* File List Items (Standard) */
+[data-theme="lab"] .file-row {
+    color: #444;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    font-family: var(--font-code);
+    font-size: 12px;
+}
+[data-theme="lab"] .file-row:hover {
+    background: #F0F0F0;
+    color: #000;
+}
+[data-theme="lab"] .file-row.active {
+    background: #FFF;
+    border-left: 3px solid var(--ef-accent-primary);
+    color: #000;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+}
+
+/* Folders */
+[data-theme="lab"] .folder-header {
+    color: #222;
+    font-weight: 700;
+}
+[data-theme="lab"] .folder-header:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+/* Sidebar Controls (Bottom) - Matches existing style but ensures visibility */
+[data-theme="lab"] .sidebar-controls {
+    border-top: 1px solid #ccc;
+    background: #f5f5f5;
+}
+.lab-rack-unit { margin-bottom: 12px; background: #f5f5f5; border-radius: 4px; padding: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border: 1px solid #ccc; }
+
+.lab-rack-faceplate { 
+    background: linear-gradient(to bottom, #fff, #eee); /* Light metal */
+    padding: 0; /* Remove padding to manage layout manually */
+    height: 36px;
+    display: flex; align-items: center; 
+    border-top: 1px solid #fff; 
+    border-bottom: 1px solid #ccc; 
+    font-family: var(--font-code); font-size: 10px; color: #333; 
+    cursor: pointer; position: relative; overflow: hidden; 
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+}
+
+.lab-rack-faceplate.active {
+    background: linear-gradient(to bottom, #f0f0f0, #e0e0e0);
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.lab-screw { width: 6px; height: 6px; background: #bbb; border-radius: 50%; border: 1px solid #888; box-shadow: inset 1px 1px 1px rgba(0,0,0,0.3); position: absolute; display: flex; align-items: center; justify-content: center; }
+.lab-screw::after { content: ''; width: 4px; height: 1px; background: #666; transform: rotate(45deg); }
+.lab-screw.tl { top: 4px; left: 4px; } .lab-screw.tr { top: 4px; right: 4px; } .lab-screw.bl { bottom: 4px; left: 4px; } .lab-screw.br { bottom: 4px; right: 4px; }
+
+.lab-rack-status-light { 
+    width: 6px; height: 6px; background: #333; 
+    border-radius: 50%; margin-left: 10px; margin-right: 8px; 
+    box-shadow: inset 0 1px 1px rgba(0,0,0,0.8); border: 1px solid rgba(255,255,255,0.1); 
+    transition: 0.3s; 
+    flex-shrink: 0;
+}
+.lab-rack-status-light.on { background: #FF4400; box-shadow: 0 0 6px #FF4400; animation: labLedPulse 2.5s infinite ease-in-out; }
+
+.lab-rack-info-col {
+    flex: 1; display: flex; align-items: center; overflow: hidden; padding-right: 5px;
+}
+
+.lab-rack-title { 
+    font-weight: 700; color: #222; text-shadow: 0 1px 0 rgba(255,255,255,0.5); 
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; 
+}
+
+.lab-rename-input {
+    flex:1; background:#ddd; border:none; outline:none; font-size:10px; font-family:var(--font-code); color:#000;
+}
+
+/* RIGHT GROUP: ALL BUTTON + DRIVE + ID */
+.lab-rack-right-group {
+    display: flex; align-items: center; gap: 6px; padding-right: 8px; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0,0,0,0.05));
+    padding-left: 10px;
+    border-left: 1px solid rgba(0,0,0,0.1);
+}
+
+.lab-mini-btn {
+    background: #444; 
+    color: #999;
+    font-size: 9px; font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 2px;
+    border: 1px solid #333;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 1px 2px rgba(0,0,0,0.2);
+    text-shadow: 0 -1px 0 rgba(0,0,0,0.2);
+    transition: 0.1s;
+}
+.lab-mini-btn:hover { background: #555; color: #fff; }
+.lab-mini-btn:active { background: #333; transform: translateY(1px); box-shadow: inset 0 2px 3px rgba(0,0,0,0.2); }
+
+/* NEW: ACTIVE ALL BUTTON STATE (ORANGE BACKLIT) */
+.lab-mini-btn.active {
+    background: #FF4400; /* RED-ORANGE */
+    color: #FFF;
+    border-color: #CC3300;
+    box-shadow: 0 0 10px rgba(255, 68, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.4);
+    text-shadow: 0 0 4px rgba(255,255,255,0.5);
+}
+
+.lab-v-sep {
+    width: 1px; height: 16px; background: rgba(0,0,0,0.1); border-right: 1px solid rgba(255,255,255,0.4);
+}
+
+/* DRIVE UNIT CONTAINER */
+.lab-drive-unit {
+    display: flex; align-items: center; gap: 4px;
+    background: #222;
+    padding: 3px 5px;
+    border-radius: 2px;
+    border-bottom: 1px solid #555;
+    box-shadow: inset 0 2px 5px #000;
+}
+
+/* HDD ACTIVITY LIGHT */
+.lab-hdd-led {
+    width: 4px; height: 4px;
+    background: #400;
+    border-radius: 50%;
+    box-shadow: inset 0 1px 1px rgba(0,0,0,0.5);
+}
+.lab-hdd-led.active {
+    animation: hddBlink 0.15s infinite alternate; /* Ultra fast blinking */
+}
+
+/* DRIVE MOUTH (SLOT) */
+.lab-drive-mouth {
+    width: 20px; height: 4px;
+    background: #000;
+    border-radius: 1px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #333;
+}
+
+/* SCANNER INSIDE SLOT */
+.lab-drive-glow {
+    position: absolute; top: 0; bottom: 0; width: 4px;
+    background: #FF4400;
+    box-shadow: 0 0 4px #FF4400;
+    opacity: 0;
+}
+.lab-drive-glow.reading {
+    opacity: 1;
+    animation: scannerMove 0.8s ease-in-out infinite alternate;
+}
+.lab-drive-glow.idle {
+    background: #32CD32;
+    box-shadow: 0 0 4px #32CD32;
+    opacity: 0.5;
+    animation: scannerMove 3s ease-in-out infinite alternate; /* Slow scan */
+}
+
+@keyframes hddBlink {
+    0% { background: #400; box-shadow: none; }
+    30% { background: #FF4400; box-shadow: 0 0 4px #FF4400; }
+    50% { background: #400; box-shadow: none; }
+    80% { background: #FF6600; box-shadow: 0 0 6px #FF6600; }
+    100% { background: #400; box-shadow: none; }
+}
+
+@keyframes scannerMove {
+    0% { left: 0; opacity: 0.5; }
+    100% { left: 16px; opacity: 1; }
+}
+
+.lab-rack-id { font-size: 9px; opacity: 0.5; font-weight: 700; color: #444; margin-left: 2px; }
+
+.lab-tray { background: #222; padding: 4px; margin: 0; border: none; box-shadow: inset 0 5px 10px rgba(0,0,0,0.5); }
+.lab-slot-wrapper { position: relative; height: 44px; background: #202020; border-radius: 4px; margin-bottom: 8px; border-bottom: 1px solid #555; box-shadow: inset 0 3px 6px rgba(0,0,0,0.6); overflow: hidden; display: flex; align-items: center; }
+
+/* 
+   UPDATED CARTRIDGE STYLES:
+   - Reduced width to 85% to make room for socket
+   - Move further right (18px) when inserted to plug into the new socket
+*/
+.lab-cartridge { 
+    width: 85%; 
+    height: 36px; 
+    background: #f5f5f5; 
+    border-radius: 2px 4px 4px 2px; 
+    display: flex; align-items: center; padding: 0 10px; cursor: pointer; 
+    position: relative; z-index: 2; 
+    border-top: 1px solid #fff; border-bottom: 2px solid #ccc; border-right: 2px solid #ccc; border-left: 1px solid #fff; 
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.05); 
+    transform: translateX(-12px); 
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); 
+    color: #333;
+}
+.lab-cartridge:hover { background: #fff; transform: translateX(-10px); }
+.lab-cartridge.inserted { 
+    transform: translateX(18px); /* Moves deeper into the socket on the right */
+    background: #f5f5f5; 
+    border-left: 4px solid var(--ef-accent-primary); 
+    box-shadow: inset 1px 1px 0 rgba(255,255,255,0.8), inset -1px -1px 0 rgba(0,0,0,0.05); 
+}
+
+/* NEW: SOCKET STYLES (The hole on the right) */
+.lab-slot-socket {
+    position: absolute; right: 0; top: 0; bottom: 0; width: 40px;
+    background: #e0e0e0;
+    border-left: 1px solid #ccc;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: inset 3px 0 5px rgba(0,0,0,0.05);
+    z-index: 1;
+}
+
+.lab-socket-light {
+    width: 4px; height: 16px; 
+    background: #220000; 
+    border-radius: 1px;
+    box-shadow: inset 0 1px 2px #000;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* SINGLE ACTIVE (RED-ORANGE) */
+.lab-socket-light.active {
+    background: #FF4400;
+    box-shadow: 0 0 8px #FF4400, 0 0 15px rgba(255, 68, 0, 0.5);
+    height: 24px; /* Expands when active */
+}
+
+/* MASS ACTIVE (PULSING) */
+.lab-socket-light.mass-active {
+    background: #FF8800; /* Lighter Orange for mass read */
+    height: 20px;
+    animation: massReadPulse 1s infinite alternate;
+}
+
+@keyframes massReadPulse {
+    0% { opacity: 0.5; box-shadow: 0 0 4px #FF8800; }
+    100% { opacity: 1; box-shadow: 0 0 12px #FF8800, 0 0 20px rgba(255, 136, 0, 0.4); }
+}
+
+.lab-deco-strip { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--ef-accent-primary); opacity: 0; transition: 0.3s; }
+.lab-cartridge.inserted .lab-deco-strip { opacity: 1; }
+.lab-tape-led { width: 6px; height: 6px; background: #222; border-radius: 50%; margin-right: 8px; box-shadow: inset 0 1px 1px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); transition: 0.3s; }
+.lab-tape-led.active { background: var(--ef-accent-primary); box-shadow: 0 0 6px var(--ef-accent-primary); }
+.lab-tape-label { flex: 1; font-family: var(--font-code); font-size: 11px; font-weight: 700; color: #555; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 5px; }
+.lab-cartridge.inserted .lab-tape-label { color: #333; }
+.lab-grip-lines { margin-left: auto; display: flex; flex-direction: column; gap: 3px; opacity: 0.2; }
+.lab-grip-line { width: 3px; height: 3px; background: #888; border-radius: 1px; }
+.lab-phys-tape { position: relative; background: #E8E8E3; height: 44px; border-radius: 3px; margin-bottom: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1), inset 0 1px 0 #FFF, inset 0 -1px 0 #CCC; border: 1px solid #BBB; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; }
+.lab-phys-tape:hover { transform: translateY(-2px) scale(1.01); box-shadow: 0 8px 12px rgba(0,0,0,0.15), inset 0 1px 0 #FFF; }
+.lab-phys-tape.active { background: #F4F4F0; border-color: var(--ef-accent-primary); transform: translateY(1px); box-shadow: 0 2px 4px rgba(0,0,0,0.1), 0 0 0 2px rgba(255, 68, 0, 0.3); }
+.tape-top-edge { height: 3px; width: 100%; background: #D8D8D0; border-bottom: 1px solid #AAA; border-radius: 2px 2px 0 0; }
+.tape-face { flex: 1; display: flex; align-items: center; padding: 0 10px 0 0; overflow: hidden; }
+.tape-spine-color { width: 6px; height: 70%; background: #333; border-radius: 0 2px 2px 0; margin-right: 10px; }
+.lab-phys-tape.active .tape-spine-color { background: var(--ef-accent-primary); }
+.tape-label-area { flex: 1; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.tape-name-text { font-family: var(--font-code); font-size: 11px; font-weight: 800; color: #222; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.5px; }
+.tape-sub-text { font-size: 8px; color: #888; font-weight: 600; }
+.tape-mech-window { width: 40px; height: 20px; background: #D0D0CA; border-radius: 10px; box-shadow: inset 0 1px 3px rgba(0,0,0,0.15); margin-left: 8px; display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
+.spool { width: 14px; height: 14px; border-radius: 50%; background: #FFF; border: 2px solid #AAA; position: relative; }
+.spool::after { content: ''; position: absolute; inset: 2px; border: 2px dashed #DDD; border-radius: 50%; }
+.lab-phys-tape:hover .spool { transform: rotate(45deg); transition: 0.5s; }
+.tape-activity-light { position: absolute; top: 6px; right: 6px; width: 4px; height: 4px; background: var(--ef-accent-primary); border-radius: 50%; box-shadow: 0 0 4px var(--ef-accent-primary); }
+
+/* --- LAB BUTTONS (MECHANICAL FEEL) --- */
+
+/* Physical Plastic Key Style */
+[data-theme="lab"] .btn {
+    background: #E0E0E0;
+    /* 3D Bevel Highlight & Shadow */
+    box-shadow: 
+        inset 1px 1px 0px #FFF, 
+        inset -1px -1px 0px #A0A0A0,
+        2px 2px 0px #888;
+    border: 1px solid #999;
+    border-radius: 2px;
+    color: #333;
+    font-family: var(--font-code);
+    text-transform: uppercase;
+    font-weight: 700;
+    transition: none; /* Instant feedback for mechanical feel */
+}
+
+[data-theme="lab"] .btn:hover {
+    background: #E8E8E8;
+    color: #000;
+}
+
+/* Pressed State */
+[data-theme="lab"] .btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 
+        inset 2px 2px 3px rgba(0,0,0,0.2), 
+        inset -1px -1px 0px #FFF;
+    background: #D0D0D0;
+}
+
+/* Primary (Orange) Physical Key */
+[data-theme="lab"] .btn.primary {
+    background: var(--ef-accent-primary);
+    color: #FFF; /* White on Red-Orange for high contrast */
+    border: 1px solid #CC3300;
+    box-shadow: 
+        inset 1px 1px 0px rgba(255,255,255,0.4), 
+        inset -1px -1px 0px rgba(0,0,0,0.2),
+        2px 2px 0px #A03000;
+    text-shadow: 0 -1px 0 rgba(0,0,0,0.3);
+}
+
+[data-theme="lab"] .btn.primary:hover {
+    filter: brightness(1.1);
+}
+
+[data-theme="lab"] .btn.primary:active {
+    background: var(--ef-accent-primary);
+    transform: translate(2px, 2px);
+    box-shadow: 
+        inset 2px 2px 5px rgba(0,0,0,0.4);
+}
+
+/* Root Node */
+.node.root { width: 760px; height: 380px; background-color: #F4F4F4; background-image: linear-gradient(to bottom, #FAFAFA, #F0F0F0); border: 1px solid #D4D4D4; border-radius: 16px; box-shadow: 0 30px 60px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,1); padding: 16px; position: absolute; display: flex; flex-direction: row; gap: 20px; }
+.tape-screw { width: 12px; height: 12px; background: #E0E0E0; border-radius: 50%; border: 1px solid #B0B0B0; position: absolute; z-index: 20; box-shadow: inset 0 1px 2px rgba(255,255,255,0.8), 0 1px 1px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; }
+.tape-screw::before { content: ''; width: 80%; height: 2px; background: #999; transform: rotate(45deg); border-radius: 1px; }
+.tape-screw::after { content: ''; width: 2px; height: 80%; position: absolute; background: #999; transform: rotate(45deg); border-radius: 1px; }
+.tape-screw.tl { top: 8px; left: 8px; } .tape-screw.tr { top: 8px; right: 8px; } .tape-screw.bl { bottom: 8px; left: 8px; } .tape-screw.br { bottom: 8px; right: 8px; }
+.lab-cover-section { width: 38%; height: 100%; background: #FFF; border: 1px solid #E0E0E0; border-radius: 4px; position: relative; overflow: hidden; cursor: pointer; box-shadow: inset 0 2px 6px rgba(0,0,0,0.05); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.lab-cover-placeholder { display: flex; flex-direction: column; align-items: center; gap: 10px; color: #CCC; }
+.lab-info-section { flex: 1; display: flex; flex-direction: column; position: relative; background: #FFF; border-radius: 4px; border: 1px solid #EAEAEA; box-shadow: 0 2px 10px rgba(0,0,0,0.02); overflow: hidden; min-width: 0; }
+.lab-orange-header { height: 48px; background: #FF4400; width: 100%; display: flex; align-items: center; justify-content: flex-end; padding: 0 20px; color: rgba(255,255,255,0.9); font-family: var(--font-code); font-weight: 800; font-size: 14px; letter-spacing: 1px; flex-shrink: 0; text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
+.lab-orange-header span { border-bottom: 2px solid rgba(255,255,255,0.4); padding-bottom: 2px; }
+.lab-info-body { padding: 12px 16px; flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.lab-sub-title { font-size: 10px; font-weight: 800; color: #888; margin-bottom: 2px; font-family: "Noto Sans SC", sans-serif; }
+.lab-main-title-input { font-family: "Barlow Condensed", "Arial Narrow", var(--font-ui); font-size: 32px; font-weight: 900; text-transform: uppercase; color: #111; width: 100%; border: none; outline: none; background: transparent; line-height: 0.9; letter-spacing: -1px; padding: 0; margin: 0; }
+.lab-thick-line { width: 100%; height: 3px; background: #111; margin: 6px 0 10px 0; border-radius: 2px; }
+
+/* 
+   REVISED TAGS AREA
+*/
+.lab-tags-container { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 6px; 
+    align-content: flex-start;
+    margin-bottom: auto; 
+    overflow-y: auto; 
+    max-height: 220px; 
+    padding-right: 5px;
+}
+
+.lab-tag-pill { 
+    border: 1px solid #CCC; 
+    border-radius: 12px; 
+    padding: 2px 10px; 
+    font-size: 10px; 
+    font-weight: 800; 
+    color: #666; 
+    background: #F8F8F8; 
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Footer Section */
+.lab-mech-row { 
+    display: flex; 
+    align-items: flex-end; /* Align bottom */
+    gap: 15px; 
+    margin-top: 15px; 
+}
+
+.lab-mech-capsule { flex: 1; height: 56px; background: #1A1A1A; border-radius: 28px; position: relative; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; box-shadow: inset 0 2px 5px rgba(255,255,255,0.1), inset 0 -2px 5px rgba(0,0,0,0.5); border: 2px solid #333; }
+.lab-mech-window-glass { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60%; height: 32px; background: #3E3025; border-radius: 4px; opacity: 0.8; }
+.lab-reel-cross { width: 32px; height: 32px; position: relative; z-index: 5; background: #FFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 5px rgba(0,0,0,0.5); }
+.lab-reel-cross::before, .lab-reel-cross::after { content: ''; position: absolute; background: #1A1A1A; }
+.lab-reel-cross::before { width: 4px; height: 100%; } .lab-reel-cross::after { width: 100%; height: 4px; }
+.lab-reel-cross.spinning { animation: spin 4s linear infinite; } .lab-reel-cross.spinning-fast { animation: spin 0.5s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+
+/* Footer Data Column (Serial + Time) */
+.lab-footer-data {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin-left: 10px;
+}
+
+.lab-serial-number { 
+    font-family: var(--font-code); 
+    font-size: 11px; 
+    color: #999; 
+    margin-bottom: 2px;
+}
+
+.lab-time-text { 
+    font-family: 'Oswald', sans-serif; 
+    font-size: 32px; 
+    font-weight: 700; 
+    line-height: 0.8; 
+    color: #444; 
+    text-align: right; 
+    width: 50px; 
+}
+.lab-time-text span { font-size: 10px; display: block; font-weight: 500; color: #999; letter-spacing: 1px; }
+
+/* Node: Cassette Style */
+[data-theme="lab"] .node.normal {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    width: 220px !important;
+    height: 90px !important; /* Adjusted Height */
+    overflow: visible !important;
+}
+
+.lab-cassette-shell {
+    width: 100%; height: 100%;
+    display: flex;
+    position: relative;
+    /* Main Plastic Body */
+    background: #F5F5F5;
+    border-radius: 4px;
+    box-shadow: 
+        0 4px 10px rgba(0,0,0,0.15),
+        inset 0 1px 0 rgba(255,255,255,0.8),
+        inset 0 -2px 0 rgba(0,0,0,0.05);
+    border: 1px solid #CCC;
+}
+
+.lab-cassette-spine {
+    width: 24px;
+    height: 100%;
+    background: #333; /* Dark Spine */
+    border-radius: 3px 0 0 3px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: space-between;
+    padding: 8px 0;
+    color: #FFF;
+    font-family: var(--font-code);
+    font-size: 10px;
+    font-weight: 700;
+    box-shadow: inset -2px 0 5px rgba(0,0,0,0.5);
+    position: relative;
+    z-index: 2;
+}
+.spine-mark { width: 12px; height: 2px; background: #666; }
+.spine-label { transform: rotate(-90deg); letter-spacing: 1px; }
+
+.lab-cassette-face {
+    flex: 1;
+    padding: 8px 12px;
+    display: flex; flex-direction: column;
+    position: relative;
+    background: 
+        linear-gradient(90deg, transparent 95%, rgba(0,0,0,0.03) 95%),
+        linear-gradient(transparent 95%, rgba(0,0,0,0.03) 95%);
+    background-size: 10px 10px;
+}
+
+/* Header: ID and Type */
+.cassette-header {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 2px solid #FF4400; /* Lab Orange Accent */
+    padding-bottom: 4px;
+    margin-bottom: 4px;
+}
+.cassette-id {
+    font-family: var(--font-code); font-size: 10px; color: #999;
+}
+.cassette-type {
+    font-family: var(--font-ui); font-weight: 700; font-size: 10px; 
+    color: #FF4400; text-transform: uppercase;
+}
+
+/* Input Area */
+.cassette-input {
+    width: 100%; flex: 1;
+    background: transparent; border: none; outline: none; resize: none;
+    font-family: 'Inter', sans-serif; /* Clean font */
+    font-weight: 600;
+    font-size: 13px; /* Larger text */
+    line-height: 1.3;
+    color: #111;
+    padding: 0;
+}
+
+/* Footer: AI Button */
+.cassette-footer {
+    display: flex; justify-content: flex-end;
+    margin-top: 4px;
+}
+.cassette-ai-btn {
+    font-size: 9px; font-weight: 700; color: #999; 
+    border: 1px solid #DDD; padding: 2px 6px; border-radius: 2px;
+    cursor: pointer; background: #FFF;
+    transition: all 0.2s;
+}
+.cassette-ai-btn:hover {
+    border-color: #FF4400; color: #FF4400;
+}
+
+
+/* Folder Node */
+.node.folder { width: 300px !important; height: 100px !important; background: transparent; border: none; box-shadow: none; padding: 0; overflow: visible; }
+
+/* 
+   RESTORED & REFINED: NAS HOLOGRAPHIC PROJECTOR STYLES 
+*/
+.nas-projector-wrapper { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column-reverse; align-items: center; }
+
+/* The Base Unit */
+.nas-base-unit {
+    width: 260px; height: 68px;
+    background: #050505; /* Deep Matte Black */
+    border: 1px solid #222;
+    border-radius: 4px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,255,255,0.05);
+    display: flex; align-items: center; padding: 0 12px;
+    z-index: 10;
+    position: relative;
+    /* Subtle vertical brush texture for industrial metal feel */
+    background-image: linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 4px 100%;
+}
+
+/* Base Details */
+.nas-lens-section {
+    width: 36px; height: 36px;
+    border: 2px solid #333; border-radius: 50%;
+    background: #000;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: inset 0 0 10px #000;
+    margin-right: 12px;
+    position: relative;
+}
+.nas-lens-glass { 
+    width: 18px; height: 18px; 
+    background: #0a0a0a; 
+    border-radius: 50%; 
+    border: 1px solid #888; /* Silver instead of Cyan */
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.2); 
+    opacity: 0.9; 
+    position: relative;
+    overflow: hidden;
+}
+.nas-lens-reflection {
+    position: absolute; top: -2px; left: -2px; width: 10px; height: 10px;
+    background: rgba(255,255,255,0.4); filter: blur(2px); border-radius: 50%;
+}
+
+.nas-panel-main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.nas-label-top { font-size: 8px; color: #666; font-family: var(--font-code); font-weight: 700; margin-bottom: 3px; margin-top: 2px; letter-spacing: 0.5px; line-height: 1.2; }
+
+/* LCD SCREEN STYLING (NEW with Scanlines) */
+.nas-lcd-housing {
+    background: #222;
+    border: 1px solid #444;
+    border-radius: 2px;
+    padding: 2px;
+    margin-bottom: 2px;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.05);
+}
+.nas-lcd-screen {
+    background: #0d1117; /* Dark blue-black base */
+    background-image: repeating-linear-gradient(0deg, transparent 0px, transparent 2px, rgba(0,0,0,0.8) 3px);
+    background-size: 100% 3px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.8);
+    border-radius: 1px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+.nas-lcd-pixel-grid {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(#1f2933 1px, transparent 1px);
+    background-size: 2px 2px;
+    opacity: 0.5;
+}
+.nas-lcd-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #FF4400; /* RED-ORANGE */
+    font-family: var(--font-code);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 0 4px;
+    letter-spacing: 0.5px;
+    position: relative; z-index: 2;
+    text-shadow: 0 0 4px rgba(255, 68, 0, 0.4);
+    text-transform: uppercase;
+}
+.nas-lcd-input::placeholder { color: #5D4037; opacity: 0.5; }
+
+.nas-slider-track { width: 100%; padding-top: 8px; position: relative; }
+.nas-slider { 
+    -webkit-appearance: none; appearance: none; 
+    width: 100%; height: 4px; 
+    background: #222; /* Darker Track */
+    border-radius: 2px; outline: none; border: 1px solid #111; 
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.5);
+}
+.nas-slider::-webkit-slider-thumb { 
+    -webkit-appearance: none; appearance: none; 
+    width: 14px; height: 14px; 
+    background: #E0E0E0; /* Silver/White Thumb */
+    border-radius: 50%;
+    cursor: pointer; 
+    border: none; 
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.4), inset 0 -2px 2px rgba(0,0,0,0.2); 
+    transform: translateY(-1px); /* Slight offset tweak */
+}
+
+.nas-lights-col { display: flex; flex-direction: column; gap: 4px; margin-left: 12px; padding-left: 12px; border-left: 1px solid #222; }
+.nas-light { width: 4px; height: 4px; border-radius: 50%; background: #222; box-shadow: inset 0 1px 1px #000; }
+.nas-light.red { background: #D32F2F; box-shadow: 0 0 4px #D32F2F; }
+.nas-light.yellow { background: #FBC02D; box-shadow: 0 0 4px #FBC02D; }
+.nas-light.green { background: #388E3C; box-shadow: 0 0 4px #388E3C; }
+.nas-light.empty { background: #fff; opacity: 0.8; box-shadow: 0 0 4px #fff; }
+
+/* Hologram Cone */
+.nas-holo-cone {
+    position: absolute; bottom: 58px; left: 50%; transform: translateX(-50%);
+    width: 240px; height: 220px; /* Slightly taller for beam effect */
+    pointer-events: none;
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+    perspective: 500px;
+    z-index: 5;
+}
+
+.nas-scanline-field {
+    position: absolute; inset: 0;
+    /* Main Beam Gradient: GRAY/WHITE (No more Cyan) */
+    background: linear-gradient(to top, rgba(200, 200, 200, 0.15) 0%, rgba(200, 200, 200, 0.05) 50%, transparent 100%);
+    /* Trapezoid Light Cone Shape */
+    clip-path: polygon(10% 100%, 90% 100%, 100% 0%, 0% 0%);
+    
+    /* Strong Scanlines using repeating gradient */
+    mask-image: repeating-linear-gradient(to bottom, black 0px, black 2px, transparent 2px, transparent 4px);
+    -webkit-mask-image: repeating-linear-gradient(to bottom, black 0px, black 2px, transparent 2px, transparent 4px);
+    
+    /* Animation for "refresh rate" flicker */
+    animation: holoFlicker 0.1s infinite;
+    z-index: 0;
+}
+
+/* Add a second layer for the "glow" edges of the beam */
+.nas-scanline-field::before {
+    content: '';
+    position: absolute; inset: 0;
+    /* GRAY GLOW */
+    background: linear-gradient(90deg, 
+        rgba(200,200,200,0.2) 0%, 
+        transparent 10%, 
+        transparent 90%, 
+        rgba(200,200,200,0.2) 100%
+    );
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.nas-holo-content {
+    position: relative; z-index: 5;
+    width: 140px; height: 140px;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: auto; cursor: pointer;
+    margin-bottom: 30px;
+}
+
+/* UPDATED PLACEHOLDER COLOR: TECH GRAY (No more Cyan) */
+.nas-placeholder-icon {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: rgba(180, 180, 180, 0.6); /* Gray */
+    text-align: center;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+}
+.nas-placeholder-icon span { font-size: 10px; margin-top: 5px; font-family: var(--font-code); letter-spacing: 2px; font-weight: 700; }
+
+/* ANIMATION: DATA CORRUPTION TO RESTORATION (TEXT VERSION) */
+@keyframes holoDataRestore {
+    0% { opacity: 0; transform: scale(0.8) translateY(10px); filter: blur(4px); }
+    5% { opacity: 0.6; transform: scale(1.1) translateY(-5px) skewX(20deg); filter: blur(2px); }
+    10% { opacity: 0.2; transform: scale(0.9) translateY(5px) skewX(-20deg); }
+    15% { opacity: 1; transform: scale(1) translateY(0) skewX(0deg); filter: blur(0); } /* Restored */
+    
+    /* Hover/Hold Phase */
+    50% { transform: translateY(-3px); }
+    
+    /* Degrade Phase */
+    85% { opacity: 1; transform: translateY(0); filter: blur(0); }
+    90% { opacity: 0.5; transform: scale(1.05) skewX(10deg); filter: blur(3px); }
+    95% { opacity: 0.8; transform: scale(0.95) skewX(-10deg); }
+    100% { opacity: 0; transform: scale(0.9) translateY(10px); filter: blur(5px); }
+}
+
+.nas-placeholder-icon.floating {
+    /* Replaced simple float with complex restore animation */
+    animation: holoDataRestore 6s linear infinite;
+}
+
+/* IMAGE VERSION (Preserves Grayscale/Filters inside keyframes) */
+@keyframes holoImgRestore {
+    0% { 
+        opacity: 0; 
+        transform: scale(0.8) translateY(10px); 
+        filter: grayscale(100%) brightness(1.2) contrast(1.1) drop-shadow(0 0 5px rgba(255, 255, 255, 0.5)) blur(4px);
+    }
+    5% { 
+        opacity: 0.6; 
+        transform: scale(1.1) translateY(-5px) skewX(20deg); 
+        filter: grayscale(100%) brightness(1.5) contrast(1.5) drop-shadow(0 0 8px rgba(255, 255, 255, 0.8)) blur(2px);
+    }
+    10% { 
+        opacity: 0.2; 
+        transform: scale(0.9) translateY(5px) skewX(-20deg); 
+        filter: grayscale(100%) brightness(1.2) contrast(1.1) drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+    }
+    15% { 
+        opacity: 0.9; 
+        transform: scale(1) translateY(0) skewX(0deg); 
+        filter: grayscale(100%) brightness(1.2) contrast(1.1) drop-shadow(0 0 5px rgba(255, 255, 255, 0.5)) blur(0);
+    } 
+    
+    /* Stable Float Phase */
+    50% { 
+        transform: translateY(-3px); 
+        filter: grayscale(100%) brightness(1.2) contrast(1.1) drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+    }
+    
+    /* Glitch / Degrade Phase */
+    85% { 
+        opacity: 0.9; 
+        transform: translateY(0); 
+        filter: grayscale(100%) brightness(1.2) contrast(1.1) drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+    }
+    90% { 
+        opacity: 0.5; 
+        transform: scale(1.05) skewX(10deg); 
+        filter: grayscale(100%) brightness(2.0) contrast(2.0) drop-shadow(0 0 10px rgba(255, 255, 255, 1)) blur(3px);
+    }
+    95% { 
+        opacity: 0.8; 
+        transform: scale(0.95) skewX(-10deg); 
+        filter: grayscale(100%) brightness(1.2) contrast(1.1) drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+    }
+    100% { 
+        opacity: 0; 
+        transform: scale(0.9) translateY(10px); 
+        filter: grayscale(100%) brightness(1.2) contrast(1.1) drop-shadow(0 0 5px rgba(255, 255, 255, 0.5)) blur(5px);
+    }
+}
+
+.nas-holo-img {
+    width: 100%; height: 100%; object-fit: contain;
+    /* Hologram Effect: Grayscale + Brightness + Silver Glow (No Cyan) */
+    filter: 
+        grayscale(100%) 
+        brightness(1.2) 
+        contrast(1.1) 
+        drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+    opacity: 0.9;
+    mix-blend-mode: screen; /* Blend with scanlines */
+}
+
+/* NOW USING THE COMPLEX RESTORE ANIMATION FOR IMAGES TOO */
+.nas-holo-img.floating {
+    animation: holoImgRestore 6s linear infinite;
+}
+
+@keyframes floatHolo {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes holoFlicker {
+    0% { opacity: 0.95; }
+    50% { opacity: 0.85; }
+    100% { opacity: 0.95; }
+}

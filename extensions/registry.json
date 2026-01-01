@@ -1,0 +1,14 @@
+{
+  "$schema": "./registry.schema.json",
+  "version": "1.0.0",
+  "lastUpdated": "2024-12-26",
+  "builtin": [
+    {
+      "id": "meowthink.quick-export",
+      "path": "./builtin/quick-export",
+      "enabled": true
+    }
+  ],
+  "recommended": [],
+  "community": []
+}

@@ -1,0 +1,813 @@
+/* --- GLOBAL THEME VARIABLES --- */
+[data-theme="splatoon"] {
+    --bg-app: #F4F4F9; /* Light Grey-Purple Tint from Image */
+    --bg-panel: #FFFFFF;
+    --text-primary: #333333;
+    --text-muted: #666666;
+    --accent-primary: #6045EA; /* Vibrant Purple from Image Sidebar */
+    --accent-secondary: #D4FF00; /* Neon Lime/Yellow from Highlights */
+    --accent-alert: #FF3333;
+    --border-color: #000000;
+    
+    /* System Overrides */
+    --ef-bg-deep: var(--bg-app);
+    --ef-bg-primary: #FFFFFF;
+    --ef-bg-secondary: #EAEAEA;
+    --ef-text-primary: var(--text-primary);
+    --ef-text-muted: var(--text-muted);
+    --ef-border-color: var(--border-color);
+    --ef-accent-primary: var(--accent-primary);
+}
+
+/* --- APP BACKGROUND (DOT PATTERN) --- */
+body[data-theme="splatoon"],
+[data-theme="splatoon"] .stage,
+[data-theme="splatoon"] #root {
+    background-color: var(--bg-app) !important;
+    background-image: 
+        radial-gradient(#D0D0E0 2px, transparent 2px) !important;
+    background-size: 20px 20px !important;
+}
+
+/* Hide other background layers */
+[data-theme="splatoon"] .bg-layer,
+[data-theme="splatoon"] .bg-topo,
+[data-theme="splatoon"] .bg-deco {
+    display: none !important;
+}
+
+/* --- SIDEBAR CONTAINER (Purple Block) --- */
+[data-theme="splatoon"] .sidebar {
+    background: #6045EA !important; /* Solid Purple Sidebar */
+    backdrop-filter: none !important;
+    border-right: 4px solid #000 !important;
+    border-radius: 0; /* Flat edge */
+    box-shadow: 5px 0 0 rgba(0,0,0,0.2) !important;
+}
+
+[data-theme="splatoon"] .sidebar-toggle-tab {
+    background: #D4FF00 !important; /* Yellow Tab */
+    border: 2px solid #000 !important;
+    border-left: none !important;
+    color: #000 !important;
+    border-radius: 0 10px 10px 0;
+    font-weight: 900;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+}
+
+[data-theme="splatoon"] .logo-area {
+    border-bottom: 3px dashed #FFF !important;
+    transform: none !important;
+}
+
+[data-theme="splatoon"] .app-title {
+    color: #FFF !important;
+    text-shadow: 2px 2px 0 #000 !important;
+    font-weight: 900 !important;
+    font-style: italic;
+    -webkit-text-stroke: 1px #000;
+}
+
+[data-theme="splatoon"] .app-sub {
+    color: #000 !important;
+    background: #D4FF00;
+    padding: 2px 5px;
+    border: 2px solid #000;
+    transform: rotate(-2deg);
+    display: inline-flex;
+    font-weight: 800;
+}
+[data-theme="splatoon"] .app-sub.mode-trigger:hover { background: #FF00FF; color: #fff !important; }
+[data-theme="splatoon"] .app-sub .mode-display { color: #000; }
+[data-theme="splatoon"] .app-sub.mode-trigger:hover .mode-display { color: #fff; }
+
+/* --- SIDEBAR ITEM: INK TAG (Unit Styles) --- */
+.splat-data-tag {
+    background: #FFFFFF;
+    border: 3px solid #000;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+    /* Fix: Add right margin to prevent clipping when active state moves right */
+    margin-right: 12px;
+}
+
+.splat-data-tag:hover {
+    transform: translateX(4px) rotate(-1deg);
+    box-shadow: 6px 6px 0 #D4FF00;
+}
+
+.splat-data-tag.active {
+    background: #FFF;
+    border-color: #D4FF00;
+    /* Reduced translation to fit within margin */
+    transform: translateX(6px) scale(1.02);
+    box-shadow: 6px 6px 0 #000;
+    z-index: 10;
+}
+
+/* Active Marker (Left Color Bar) */
+.splat-tag-marker {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    bottom: 8px;
+    width: 6px;
+    background: #6045EA;
+    border-radius: 4px;
+}
+
+.splat-data-tag.active .splat-tag-marker {
+    background: #D4FF00;
+    box-shadow: 0 0 5px #D4FF00;
+}
+
+.splat-tag-content {
+    flex: 1;
+    margin-left: 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.splat-tag-name {
+    font-weight: 900;
+    font-size: 14px;
+    color: #000;
+    line-height: 1.1;
+}
+
+.splat-tag-meta {
+    font-size: 9px;
+    color: #888;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+}
+
+.splat-tag-dots {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-left: 8px;
+}
+
+.splat-tag-dots div {
+    width: 4px;
+    height: 4px;
+    background: #CCC;
+    border-radius: 50%;
+}
+
+.splat-data-tag.active .splat-tag-dots div {
+    background: #000;
+}
+
+/* --- SIDEBAR FOLDER: GEAR RACK --- */
+.splat-rack-unit {
+    background: #EAEAEA;
+    border: 3px solid #000;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 rgba(0,0,0,0.15);
+    transition: all 0.2s;
+}
+
+.splat-rack-unit.open {
+    background: #FFF;
+    box-shadow: 4px 4px 0 #D4FF00;
+    transform: translate(-2px, -2px);
+}
+
+.splat-rack-icon {
+    width: 24px;
+    height: 24px;
+    background: #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #D4FF00;
+    margin-right: 8px;
+    border: 2px solid #D4FF00;
+}
+
+.splat-rack-body {
+    flex: 1;
+}
+
+.splat-rack-title {
+    font-weight: 800;
+    color: #333;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.splat-rename-input {
+    background: #FFF;
+    border: 2px solid #6045EA;
+    color: #000;
+    font-weight: 700;
+    padding: 2px 4px;
+    border-radius: 4px;
+    width: 100%;
+}
+
+.splat-rack-action {
+    padding: 4px;
+    background: #CCC;
+    border-radius: 4px;
+    color: #555;
+    border: 1px solid #999;
+}
+
+.splat-rack-action:hover {
+    background: #6045EA;
+    color: #FFF;
+    border-color: #000;
+}
+
+/* --- SIDEBAR BOTTOM BUTTONS --- */
+[data-theme="splatoon"] .sidebar-controls {
+    background: rgba(0,0,0,0.1);
+    padding: 15px;
+    border-top: 3px dashed rgba(255,255,255,0.3);
+}
+
+[data-theme="splatoon"] .sidebar-controls .btn {
+    background: transparent;
+    color: #FFF !important;
+    border: none;
+    font-weight: 800;
+    text-transform: uppercase;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.5);
+    transition: all 0.2s;
+    justify-content: flex-start;
+    padding: 8px 0;
+}
+
+[data-theme="splatoon"] .sidebar-controls .btn:hover {
+    color: #D4FF00 !important;
+    transform: translateX(5px);
+    text-shadow: 2px 2px 0 #000;
+}
+
+[data-theme="splatoon"] .sidebar-controls .control-grid {
+    gap: 0;
+}
+
+/* --- THEMED MODALS OVERRIDES --- */
+[data-theme="splatoon"] .modal-box,
+[data-theme="splatoon"] .ai-chat-container,
+[data-theme="splatoon"] .data-mgr-container {
+    background: #FFFFFF !important;
+    border: 4px solid #000 !important;
+    border-radius: 20px !important;
+    color: #000 !important;
+    box-shadow: 10px 10px 0 #6045EA !important; /* Purple Shadow */
+}
+
+[data-theme="splatoon"] .modal-header,
+[data-theme="splatoon"] .ai-header {
+    border-bottom: 3px dashed #6045EA !important;
+    background: transparent !important;
+}
+
+[data-theme="splatoon"] .modal-close {
+    color: #000 !important;
+    background: #D4FF00;
+    border: 2px solid #000;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900 !important;
+}
+
+[data-theme="splatoon"] .modal-content,
+[data-theme="splatoon"] .ai-chat-body {
+    background: transparent !important;
+    color: #333 !important;
+}
+
+/* Inputs inside modals */
+[data-theme="splatoon"] .modal-content input,
+[data-theme="splatoon"] .modal-content select,
+[data-theme="splatoon"] .modal-content textarea,
+[data-theme="splatoon"] .ai-input-area textarea {
+    background: #F4F4F9 !important;
+    border: 3px solid #000 !important;
+    color: #000 !important;
+    border-radius: 10px !important;
+    font-weight: 600;
+}
+
+[data-theme="splatoon"] .modal-content input:focus,
+[data-theme="splatoon"] .ai-input-area textarea:focus {
+    border-color: #6045EA !important;
+    background: #FFF !important;
+    box-shadow: 4px 4px 0 rgba(96, 69, 234, 0.3) !important;
+}
+
+/* AI Chat Bubbles */
+[data-theme="splatoon"] .ai-msg-bubble.user {
+    background: #6045EA !important;
+    color: #FFF !important;
+    border-radius: 15px 15px 0 15px !important;
+    border: 2px solid #000 !important;
+    box-shadow: 3px 3px 0 #000;
+}
+
+[data-theme="splatoon"] .ai-msg-bubble.model {
+    background: #FFFFFF !important;
+    color: #000 !important;
+    border-radius: 15px 15px 15px 0 !important;
+    border: 2px solid #000 !important;
+    box-shadow: 3px 3px 0 #D4FF00;
+    font-weight: 600;
+}
+
+/* AI Terminal Modal - 完整样式 */
+[data-theme="splatoon"] .ai-terminal-modal {
+    background: #FFFFFF !important;
+    border: 4px solid #000 !important;
+    border-radius: 15px !important;
+    color: #000 !important;
+    box-shadow: 10px 10px 0 #6045EA !important;
+}
+[data-theme="splatoon"] .ai-terminal-modal .modal-header {
+    background: #D4FF00 !important;
+    border-bottom: 3px solid #000 !important;
+    border-radius: 11px 11px 0 0 !important;
+}
+[data-theme="splatoon"] .chat-bubble.user {
+    background: #6045EA !important;
+    color: #FFF !important;
+    border: 2px solid #000 !important;
+    border-radius: 15px 15px 0 15px !important;
+}
+[data-theme="splatoon"] .chat-bubble.ai {
+    background: #F4F4F9 !important;
+    color: #000 !important;
+    border: 2px solid #000 !important;
+    border-radius: 15px 15px 15px 0 !important;
+}
+[data-theme="splatoon"] .ai-input-area {
+    background: #F4F4F9 !important;
+    border-top: 3px solid #000 !important;
+}
+/* AI 终端内所有文字颜色 */
+[data-theme="splatoon"] .ai-terminal-modal .ai-input-area span,
+[data-theme="splatoon"] .ai-terminal-modal .ai-input-area div {
+    color: #333 !important;
+}
+/* AI 终端内下拉框 */
+[data-theme="splatoon"] .ai-terminal-modal select.n-input,
+[data-theme="splatoon"] .ai-terminal-modal select {
+    background: #FFF !important;
+    border: 3px solid #000 !important;
+    color: #000 !important;
+    border-radius: 10px !important;
+}
+[data-theme="splatoon"] .ai-terminal-modal select option {
+    background: #FFF !important;
+    color: #000 !important;
+}
+[data-theme="splatoon"] .ai-terminal-modal textarea.n-input {
+    background: #FFF !important;
+    border: 3px solid #000 !important;
+    color: #000 !important;
+    border-radius: 10px !important;
+}
+[data-theme="splatoon"] .ai-terminal-modal .btn {
+    background: #FFF !important;
+    border: 3px solid #000 !important;
+    color: #000 !important;
+    border-radius: 10px !important;
+    font-weight: 800 !important;
+}
+[data-theme="splatoon"] .ai-terminal-modal .btn:hover {
+    background: #F4F4F9 !important;
+    box-shadow: 3px 3px 0 #000 !important;
+}
+[data-theme="splatoon"] .ai-terminal-modal .btn.primary {
+    background: #D4FF00 !important;
+    color: #000 !important;
+    border: 3px solid #000 !important;
+    box-shadow: 3px 3px 0 #000 !important;
+}
+[data-theme="splatoon"] .ai-terminal-modal .btn.primary:hover {
+    background: #E5FF4D !important;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 #000 !important;
+}
+
+/* Command Palette Override */
+[data-theme="splatoon"] [cmdk-root] {
+    background: #FFFFFF !important;
+    border: 4px solid #000 !important;
+    border-radius: 15px !important;
+    box-shadow: 10px 10px 0 #6045EA !important;
+}
+
+[data-theme="splatoon"] [cmdk-input] {
+    color: #000 !important;
+    border-bottom: 3px solid #000 !important;
+    background: transparent !important;
+    font-weight: 800;
+}
+
+[data-theme="splatoon"] [cmdk-item] {
+    color: #333 !important;
+    font-weight: 600;
+}
+
+[data-theme="splatoon"] [cmdk-item][data-selected="true"] {
+    background: #D4FF00 !important;
+    color: #000 !important;
+    border: 2px solid #000;
+    transform: skew(-2deg);
+    font-weight: 900;
+}
+
+[data-theme="splatoon"] .react-flow__node {
+    overflow: visible !important;
+    box-shadow: none !important; /* Let children handle shadows */
+}
+
+/* --- SPLATOON NODE STYLES --- */
+
+/* ROOT NODE (Resume Style Card) */
+.splat-root-card {
+    width: 100%;
+    height: 100%;
+    background: #FFFFFF;
+    border: 4px solid #000;
+    border-radius: 20px;
+    box-shadow: 12px 12px 0 #6045EA; /* Purple Shadow Pop */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+.splat-header {
+    background: transparent;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px dashed #DDD;
+}
+
+.splat-brand {
+    font-weight: 900;
+    font-size: 24px;
+    color: #6045EA;
+    -webkit-text-stroke: 1px #000;
+    text-shadow: 2px 2px 0 #D4FF00;
+}
+
+.splat-id {
+    background: #D4FF00;
+    color: #000;
+    padding: 4px 10px;
+    border: 2px solid #000;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+    transform: rotate(2deg);
+}
+
+.splat-body {
+    flex: 1;
+    padding: 10px 20px; /* Reduced vertical padding to fit content */
+    display: flex;
+    gap: 20px;
+    overflow: hidden; /* Ensure content stays inside */
+}
+
+.splat-img-frame {
+    width: 130px;
+    height: 130px;
+    background: #FFF;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #000;
+    box-shadow: 5px 5px 0 #D4FF00;
+    flex-shrink: 0; /* Prevent shrinking */
+}
+
+.splat-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px; /* Reduced gap */
+    min-width: 0; /* Fix flex child overflow */
+}
+
+.splat-name-input {
+    background: transparent;
+    border: none;
+    border-bottom: 4px solid #6045EA;
+    color: #000;
+    font-size: 24px;
+    font-weight: 900;
+    width: 100%;
+    outline: none;
+    padding-bottom: 4px; /* Add space for descenders */
+}
+
+.splat-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 6px; /* Reduced gap */
+    overflow-y: auto; /* Allow scrolling if really needed, though hiding scrollbar is better */
+    padding-bottom: 2px;
+}
+
+.splat-stat-pill {
+    background: #F4F4F9;
+    color: #000;
+    padding: 6px 10px;
+    border-radius: 20px;
+    border: 3px solid #000;
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+    margin-bottom: 4px;
+    position: relative;
+    overflow: hidden;
+}
+
+.splat-stat-label {
+    opacity: 0.8;
+    margin-right: 6px;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.splat-stat-value {
+    flex: 1;
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-right: 8px;
+}
+
+/* Progress bar inside pill (Meter Style) */
+.splat-stat-pill::after {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 8px;
+    background: 
+        repeating-linear-gradient(
+            90deg,
+            currentColor 0,
+            currentColor 4px,
+            transparent 4px,
+            transparent 6px
+        );
+    border: 2px solid #000;
+    border-radius: 4px;
+    opacity: 0.5;
+}
+
+.splat-more-btn {
+    background: #FFF !important;
+    color: #000 !important;
+    justify-content: center;
+    cursor: pointer;
+    font-style: italic;
+    border-color: #000;
+}
+
+.splat-more-btn:hover {
+    background: #D4FF00 !important;
+    transform: scale(1.02);
+}
+
+.splat-more-btn::after {
+    display: none;
+}
+
+.splat-footer {
+    padding: 10px;
+    background: #6045EA;
+    text-align: center;
+    color: #FFF;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    border-top: 4px solid #000;
+}
+
+/* FOLDER NODE (Capsule Style) */
+.splat-folder-node {
+    width: 100%;
+    height: 100%;
+    background: #FFFFFF;
+    border-radius: 60px;
+    display: flex;
+    align-items: center;
+    padding: 6px; /* Reduced padding to let icon fill more */
+    gap: 12px;
+    box-shadow: 6px 6px 0 #6045EA;
+    border: 4px solid #000;
+}
+
+.splat-folder-icon {
+    width: 52px;
+    height: 52px;
+    background: #D4FF00;
+    border: 3px solid #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+    flex-shrink: 0;
+    overflow: hidden; /* Ensure image stays inside circle */
+}
+
+.splat-folder-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #000;
+    font-weight: 900;
+    font-size: 20px;
+    outline: none;
+    text-transform: uppercase;
+    font-family: var(--font-header); /* Use header font for boldness */
+}
+
+/* NORMAL NODE (Sticker Style) */
+.splat-item-card {
+    width: 100%;
+    height: 100%;
+    background: #FFFFFF;
+    border: 3px solid #000;
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 6px 6px 0 #D4FF00; /* Yellow Shadow */
+    transition: transform 0.2s;
+    overflow: visible !important; /* Allow sticker to pop out */
+    position: relative;
+}
+
+.splat-item-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 #D4FF00;
+    z-index: 10; /* Bring to front on hover */
+}
+
+.splat-item-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    padding-bottom: 5px;
+    border-bottom: 2px dashed #EEE;
+}
+
+.splat-item-icon {
+    color: #000;
+    background: #D4FF00;
+    border-radius: 50%;
+    padding: 2px;
+    border: 1px solid #000;
+}
+
+.splat-item-type {
+    font-weight: 900;
+    color: #6045EA;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.splat-item-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    resize: none;
+    outline: none;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    color: #222;
+    font-weight: 600;
+}
+
+.splat-item-sticker {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: #6045EA;
+    color: #FFF;
+    padding: 4px 8px;
+    font-size: 10px;
+    font-weight: 900;
+    transform: rotate(15deg);
+    border: 2px solid #000;
+    border-radius: 4px;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+    z-index: 20;
+    pointer-events: none; /* Let clicks pass through if needed */
+}
+
+.splat-item-card:hover .splat-item-sticker {
+    transform: rotate(0deg) scale(1.1);
+    background: #D4FF00;
+    color: #000;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* CABLES */
+[data-theme="splatoon"] .cable-line {
+    stroke: #000; /* Black cables */
+    stroke-width: 4px;
+    stroke-linecap: round;
+    filter: none;
+}
+
+[data-theme="splatoon"] .cable-flow-active {
+    stroke: #6045EA; /* Purple Flow */
+    stroke-dasharray: 10 10;
+    animation: splatFlow 0.5s linear infinite;
+    stroke-width: 6px;
+}
+
+@keyframes splatFlow {
+    from { stroke-dashoffset: 20; }
+    to { stroke-dashoffset: 0; }
+}
+
+/* --- SPLATOON NODE OVERRIDES --- */
+[data-theme="splatoon"] .node.normal,
+[data-theme="splatoon"] .node.folder {
+    overflow: visible !important;
+}
+
+/* FOLDER POPUP (Uploaded Image) */
+.splat-folder-popup {
+    position: absolute;
+    bottom: 110%; /* Above the node */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 200px;
+    background: #FFF;
+    border: 4px solid #000;
+    border-radius: 20px;
+    box-shadow: 8px 8px 0 #D4FF00;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    animation: splatPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.splat-folder-popup img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 14px;
+    border: 2px solid #EEE;
+}
+
+.splat-popup-arrow {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    margin-left: -10px;
+    width: 20px;
+    height: 20px;
+    background: #FFF;
+    border-right: 4px solid #000;
+    border-bottom: 4px solid #000;
+    transform: rotate(45deg);
+}
+
+@keyframes splatPop {
+    from { opacity: 0; transform: translateX(-50%) scale(0.5); }
+    to { opacity: 1; transform: translateX(-50%) scale(1); }
+}

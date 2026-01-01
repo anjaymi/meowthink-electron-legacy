@@ -1,0 +1,457 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    /* --- CORE VARIABLES (Colors) --- */
+    --ef-bg-deep: #E0E2E5;
+    --ef-bg-panel: #F8F9FA;
+    --ef-bg-main: #F2F2F5;
+    --ef-text-primary: #0A0A0A;
+    --ef-text-secondary: #55555A;
+    --ef-text-muted: #9AA0A6;
+    
+    --ef-accent-primary: #FF4400;
+    --ef-accent-secondary: #FCC419;
+    
+    /* 选中框颜色 (Box Selection) */
+    --ef-selection-border: #007AFF;
+    --ef-selection-bg: rgba(0, 122, 255, 0.1);
+    
+    --geo-radius-lg: 16px;
+    --geo-radius-md: 8px;
+    --geo-radius-sm: 4px;
+    --geo-border-width: 1px;
+    --geo-border-style: solid;
+    --ef-border-heavy: #99999F;
+    --ef-border-light: #D1D5DB;
+    
+    --mat-shadow-elevated: 0 20px 50px rgba(0,0,0,0.1), 0 0 0 1px rgba(255,255,255,0.8) inset;
+    --mat-shadow-panel: 0 10px 30px rgba(0,0,0,0.05);
+    --mat-backdrop: blur(12px) saturate(180%);
+    --mat-glass-bg: rgba(255, 255, 255, 0.6);
+    --mat-glass-border: rgba(255, 255, 255, 0.4);
+    
+    --decor-screw-opacity: 0.1;
+    --decor-scanline: none;
+    --decor-grid: none;
+    --decor-halftone: none;
+
+    --vfd-bg: #111;
+    --vfd-color: #fff;
+    --vfd-glow: 0 0 10px rgba(255,255,255,0.5);
+
+    --sidebar-width: 260px;
+    --font-ui: 'Rajdhani', sans-serif;
+    --font-code: 'JetBrains Mono', monospace;
+}
+
+/* --- PROTOCOL: LAB (Default) --- */
+/* Stronger shadows for Lab to pop against the grid */
+[data-theme="lab"] {
+    --mat-shadow-elevated: 
+        0 40px 80px -15px rgba(0,0,0,0.3), 
+        0 20px 40px -5px rgba(0,0,0,0.15),
+        0 0 0 1px rgba(255,255,255,0.8) inset;
+    
+    --mat-shadow-panel: 
+        0 15px 30px -5px rgba(0,0,0,0.15), 
+        0 5px 15px -2px rgba(0,0,0,0.05);
+}
+
+/* --- PROTOCOL: IOS (Apple Style) --- */
+[data-theme="ios"] {
+    --ef-bg-deep: #F2F2F7;
+    --ef-bg-panel: rgba(255, 255, 255, 0.75);
+    --ef-bg-main: #FFFFFF;
+    --ef-text-primary: #000000;
+    --ef-text-secondary: #3C3C43;
+    --ef-text-muted: #8E8E93;
+    --ef-accent-primary: #007AFF;
+    --ef-accent-secondary: #5856D6;
+    --ef-selection-border: #007AFF;
+    --ef-selection-bg: rgba(0, 122, 255, 0.12);
+    --geo-radius-lg: 28px;
+    --geo-radius-md: 18px;
+    --geo-radius-sm: 10px;
+    --geo-border-width: 0px;
+    --ef-border-heavy: rgba(0,0,0,0.05);
+    --ef-border-light: rgba(60,60,67,0.1);
+    --mat-shadow-elevated: 0 20px 50px rgba(0,0,0,0.15);
+    --mat-shadow-panel: 0 4px 20px rgba(0,0,0,0.08);
+    --mat-backdrop: blur(30px) saturate(150%);
+    --mat-glass-bg: rgba(255, 255, 255, 0.65);
+    --decor-screw-opacity: 0;
+    --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    --font-code: "SF Mono", "Menlo", monospace;
+}
+
+/* --- PROTOCOL: NOIR (Industrial) --- */
+[data-theme="noir"] {
+    --ef-bg-deep: #050505;
+    --ef-bg-panel: #111;
+    --ef-bg-main: #0A0A0A;
+    --ef-text-primary: #E5E5E5;
+    --ef-text-secondary: #666;
+    --ef-text-muted: #333;
+    --ef-accent-primary: #D90429;
+    --ef-selection-border: #D90429;
+    --ef-selection-bg: rgba(217, 4, 41, 0.15);
+    --geo-radius-lg: 4px;
+    --geo-radius-md: 2px;
+    --geo-radius-sm: 1px;
+    --geo-border-width: 1px;
+    --ef-border-heavy: #333;
+    --ef-border-light: #222;
+    --mat-shadow-elevated: 0 10px 40px #000, inset 0 1px 0 rgba(255,255,255,0.1);
+    --mat-shadow-panel: 0 4px 10px #000;
+    --mat-backdrop: none;
+    --decor-screw-opacity: 1;
+    --decor-grid: repeating-linear-gradient(90deg, #111 0px, #111 1px, transparent 1px, transparent 4px);
+}
+
+/* --- PROTOCOL: TERMINAL (Digital) --- */
+[data-theme="terminal"] {
+    --ef-bg-deep: #000;
+    --ef-bg-panel: #000;
+    --ef-bg-main: #000;
+    --ef-text-primary: #33FF57;
+    --ef-text-secondary: #1F7A35;
+    --ef-text-muted: #0F3D1A;
+    --ef-accent-primary: #33FF57;
+    --ef-selection-border: #33FF57;
+    --ef-selection-bg: rgba(51, 255, 87, 0.15);
+    --geo-radius-lg: 0px;
+    --geo-radius-md: 0px;
+    --geo-radius-sm: 0px;
+    --geo-border-width: 2px;
+    --ef-border-heavy: #1F7A35;
+    --ef-border-light: #0F3D1A;
+    --mat-shadow-elevated: 0 0 20px rgba(51, 255, 87, 0.2);
+    --mat-shadow-panel: none;
+    --mat-backdrop: none;
+    --decor-screw-opacity: 0;
+    --decor-scanline: repeating-linear-gradient(0deg, rgba(0,0,0,0.5) 0px, rgba(0,0,0,0.5) 1px, transparent 1px, transparent 2px);
+    --decor-grid: linear-gradient(0deg, #1F7A35 1px, transparent 1px), linear-gradient(90deg, #1F7A35 1px, transparent 1px);
+}
+
+/* --- PROTOCOL: ARCHIVE (Digital Brutalism / Swiss Style) --- */
+[data-theme="blueprint"] {
+    --ef-bg-deep: #050505; /* PURE BLACK BACKGROUND */
+    --ef-bg-panel: #0E0E0E; /* Dark Panel */
+    --ef-bg-main: #050505;
+    
+    --ef-text-primary: #EAE8E3; /* Paper White Text */
+    --ef-text-secondary: #999;
+    --ef-text-muted: #555;
+    
+    --ef-accent-primary: #D1603D; /* Terra-cotta / Orange */
+    --ef-accent-secondary: #EAE8E3; /* Paper Beige */
+    --ef-selection-border: #D1603D;
+    --ef-selection-bg: rgba(209, 96, 61, 0.2);
+    
+    --geo-radius-lg: 0px;
+    --geo-radius-md: 0px;
+    --geo-radius-sm: 0px;
+    
+    --geo-border-width: 1px;
+    --geo-border-style: solid;
+    --ef-border-heavy: #333;
+    --ef-border-light: #222;
+    
+    --mat-shadow-elevated: 10px 10px 0 rgba(0,0,0,1);
+    --mat-shadow-panel: 0 0 0 1px #333;
+    
+    --mat-backdrop: none;
+    --decor-screw-opacity: 0;
+    
+    --font-ui: 'Helvetica Neue', 'Arial', sans-serif;
+    --font-code: 'JetBrains Mono', monospace;
+}
+
+/* --- PROTOCOL: NINTENDO (Retro-Future FC) --- */
+[data-theme="nintendo"] {
+    --ef-bg-deep: #8B0000; /* Famicom Dark Red */
+    --ef-bg-panel: #F0F0F0; /* Plastic Cream */
+    --ef-bg-main: #EEE4DA;
+    
+    --ef-text-primary: #212121; /* Dark Grey */
+    --ef-text-secondary: #8B0000;
+    --ef-text-muted: #A1887F;
+    
+    --ef-accent-primary: #D32F2F; /* Gamepad Red */
+    --ef-accent-secondary: #D4AF37; /* Gold Plate */
+    --ef-accent-highlight: #00E5FF; /* Cyber Cyan (Future) */
+    --ef-selection-border: #00E5FF;
+    --ef-selection-bg: rgba(0, 229, 255, 0.15);
+    
+    --geo-radius-lg: 4px;
+    --geo-radius-md: 2px; 
+    --geo-radius-sm: 2px;
+    --geo-border-width: 2px;
+    
+    --ef-border-heavy: #212121;
+    --ef-border-light: #BDBDBD;
+    
+    --mat-shadow-elevated: 8px 8px 0 rgba(0,0,0,0.3);
+    --mat-shadow-panel: 4px 4px 0 rgba(0,0,0,0.15);
+    
+    --mat-backdrop: none;
+    --decor-screw-opacity: 1;
+    /* 8-bit grid pattern */
+    --decor-grid: linear-gradient(to right, rgba(0,0,0,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.05) 1px, transparent 1px);
+    
+    --font-ui: 'Press Start 2P', cursive;
+    --font-code: 'JetBrains Mono', monospace;
+}
+
+/* --- PROTOCOL: ZZZ (New Eridu / Pop Retro) --- */
+[data-theme="zzz"] {
+    --ef-bg-deep: #101010; 
+    --ef-bg-panel: #1A1A1A;
+    --ef-bg-main: #080808;
+    --ef-text-primary: #FFFFFF;
+    --ef-text-secondary: #D4D4D4;
+    --ef-text-muted: #999999;
+    --ef-accent-primary: #C7EC25; /* RGB(199, 236, 37) */
+    --ef-accent-secondary: #FF3300;
+    --ef-selection-border: #C7EC25;
+    --ef-selection-bg: rgba(199, 236, 37, 0.15);
+    --geo-radius-lg: 20px;
+    --geo-radius-md: 12px;
+    --geo-radius-sm: 6px;
+    --geo-border-width: 2px;
+    --geo-border-style: solid;
+    --ef-border-heavy: #333;
+    --ef-border-light: #222;
+    --mat-shadow-elevated: 6px 6px 0 rgba(0,0,0,0.8); 
+    --mat-shadow-panel: 4px 4px 0 rgba(0,0,0,0.5);
+    --mat-backdrop: blur(8px);
+    --mat-glass-bg: rgba(0,0,0,0.9);
+    --mat-glass-border: #C7EC25;
+    --decor-screw-opacity: 0;
+    --decor-halftone: radial-gradient(circle, #333 1px, transparent 1.5px);
+    --decor-grid: radial-gradient(circle, #222 1px, transparent 1.5px);
+    --font-ui: 'Rajdhani', sans-serif;
+    --font-code: 'JetBrains Mono', monospace;
+}
+
+/* --- PROTOCOL: SPLATOON (Turf War / Neon Chaos) --- */
+[data-theme="splatoon"] {
+    --ef-bg-deep: #F4F4F9;
+    --ef-bg-panel: #FFFFFF;
+    --ef-bg-main: #F4F4F9;
+    --ef-text-primary: #333333;
+    --ef-text-secondary: #555555;
+    --ef-text-muted: #888888;
+    --ef-accent-primary: #6045EA; 
+    --ef-accent-secondary: #D4FF00;
+    --ef-selection-border: #6045EA;
+    --ef-selection-bg: rgba(96, 69, 234, 0.15);
+    --geo-radius-lg: 20px;
+    --geo-radius-md: 10px;
+    --geo-radius-sm: 5px;
+    --geo-border-width: 3px;
+    --geo-border-style: solid;
+    --ef-border-heavy: #000000;
+    --ef-border-light: #444444;
+    --mat-shadow-elevated: 10px 10px 0 #6045EA; 
+    --mat-shadow-panel: 5px 5px 0 rgba(0,0,0,0.1);
+    --mat-backdrop: none;
+    --mat-glass-bg: #FFF;
+    --mat-glass-border: #000;
+    --decor-screw-opacity: 0;
+    --decor-halftone: none;
+    --decor-grid: none;
+    --font-ui: 'Arial Black', 'Impact', sans-serif;
+    --font-code: 'Courier New', monospace;
+}
+
+/* --- PROTOCOL: ARKNIGHTS (Endfield / Light Industrial) --- */
+[data-theme="arknights"] {
+    --ef-bg-deep: #F8F8F8;
+    --ef-bg-panel: #FFFFFF;
+    --ef-bg-main: #FDFDFD;
+    --ef-text-primary: #000000;
+    --ef-text-secondary: #333333;
+    --ef-text-muted: #888888;
+    --ef-accent-primary: #FFDE00; 
+    --ef-accent-secondary: #111111;
+    --ef-selection-border: #FFDE00;
+    --ef-selection-bg: rgba(255, 222, 0, 0.2);
+    --geo-radius-lg: 0px; 
+    --geo-radius-md: 0px;
+    --geo-radius-sm: 0px;
+    --geo-border-width: 1px;
+    --geo-border-style: solid;
+    --ef-border-heavy: #000;
+    --ef-border-light: #DDD;
+    --mat-shadow-elevated: 0 10px 40px rgba(0,0,0,0.08);
+    --mat-shadow-panel: 0 4px 10px rgba(0,0,0,0.05);
+    --mat-backdrop: blur(20px);
+    --mat-glass-bg: rgba(255, 255, 255, 0.95);
+    --mat-glass-border: #FFDE00;
+    --decor-screw-opacity: 0;
+    --decor-scanline: none;
+    --decor-grid: none;
+    --vfd-bg: rgba(255, 222, 0, 0.1);
+    --vfd-color: #000;
+    --vfd-glow: none;
+    --font-ui: 'Rajdhani', sans-serif;
+    --font-code: 'JetBrains Mono', monospace;
+}
+
+/* --- PROTOCOL: 1999 (Reverse 1999 / Retro Occult) --- */
+[data-theme="1999"] {
+    /* LIGHT PAPER THEME (Updated based on feedback) */
+    --ef-bg-deep: #F2F0E9;  /* Light Paper Main Background */
+    --ef-bg-panel: #E8E4DB; /* Slightly Darker Panel */
+    --ef-bg-main: #F7F5EF;  /* Content Area */
+    
+    /* Dark Text for Light Background */
+    --ef-text-primary: #2C1810;  /* Deep Brown/Black */
+    --ef-text-secondary: #5D4037; /* Medium Brown */
+    --ef-text-muted: #8D6E63;     /* Muted Earth Tone */
+    
+    --ef-accent-primary: #b86839;
+    --ef-accent-secondary: #ad8d62;
+    --ef-accent-highlight: #D4AF37; /* Darker Gold for visibility on light */
+    --ef-accent-blur: #975129;
+    --ef-selection-border: #b86839;
+    --ef-selection-bg: rgba(184, 104, 57, 0.15);
+    
+    --geo-radius-lg: 4px;
+    --geo-radius-md: 2px;
+    --geo-radius-sm: 1px;
+    --geo-border-width: 1px;
+    --geo-border-style: solid;
+    
+    /* Darker Borders */
+    --ef-border-heavy: #8D6E63;
+    --ef-border-light: rgba(141, 110, 99, 0.3);
+    
+    --mat-shadow-elevated: 0 20px 60px rgba(0,0,0,0.15); /* Softer Shadow */
+    --mat-shadow-panel: 0 5px 20px rgba(0,0,0,0.1);
+    
+    --mat-backdrop: blur(10px) sepia(10%);
+    --decor-screw-opacity: 0;
+    --font-ui: 'Cinzel', 'Playfair Display', serif;
+    --font-code: 'Special Elite', 'Courier New', monospace;
+}
+
+
+body {
+    background-color: var(--ef-bg-deep);
+    color: var(--ef-text-primary);
+    font-family: var(--font-ui);
+    overflow: hidden;
+    user-select: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background: var(--decor-scanline);
+    pointer-events: none;
+    z-index: 99999;
+    opacity: 0.3;
+}
+
+.bg-topo {
+    background-size: 40px 40px !important;
+    background-image: var(--decor-grid) !important;
+}
+
+/* Lab Specific Background decoration (Halftone Dot Grid with Gradient) */
+[data-theme="lab"] .bg-deco {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+    background-color: transparent; /* Body has the base grey */
+    
+    /* Halftone Pattern (Dots in a Grid) */
+    background-image: radial-gradient(circle, rgba(0,0,0,0.2) 2px, transparent 2.5px);
+    background-size: 24px 24px; /* Standard grid spacing */
+
+    /* Gradient Fade: REVERSED (Top-Left Transparent -> Bottom-Right Opaque) */
+    -webkit-mask-image: linear-gradient(135deg, transparent 0%, rgba(0,0,0,0.8) 100%);
+    mask-image: linear-gradient(135deg, transparent 0%, rgba(0,0,0,0.8) 100%);
+}
+
+/* ZZZ Specific Background decoration */
+[data-theme="zzz"] .bg-deco {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    /* Halftone dots all over */
+    background-image: var(--decor-halftone);
+    background-size: 8px 8px;
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 0;
+
+    /* The Fade Out (Mask: Transparent Top-Left -> Opaque Bottom-Right) */
+    -webkit-mask-image: linear-gradient(135deg, transparent 0%, rgba(0,0,0,1) 100%);
+    mask-image: linear-gradient(135deg, transparent 0%, rgba(0,0,0,1) 100%);
+}
+
+/* Blueprint/Archive Specific Background decoration */
+[data-theme="blueprint"] .bg-deco {
+    /* Dark Noise Texture */
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+    opacity: 0.3;
+    background-color: #050505;
+}
+
+/* Arknights Specific Background decoration */
+[data-theme="arknights"] .bg-deco {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    /* Subtle Vignette only */
+    background: radial-gradient(circle at 50% 50%, #FFFFFF 0%, #F0F0F0 100%);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+}
+
+[data-theme="arknights"] .bg-deco::after {
+    display: none;
+}
+
+/* --- 1999 THEME: THE STORM (Rain Animation & Vignette) --- */
+@keyframes rainFall {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(100vh); }
+}
+@keyframes floatingText {
+    0% { transform: translateY(0); opacity: 0.1; }
+    50% { transform: translateY(-20px); opacity: 0.3; }
+    100% { transform: translateY(0); opacity: 0.1; }
+}
+
+[data-theme="1999"] .bg-deco {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    /* Vignette + Film Grain + Dark Noise */
+    background: 
+        radial-gradient(circle at 50% 50%, transparent 20%, #000 120%),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.2'/%3E%3C/svg%3E");
+    opacity: 0.8;
+}
+
+/* Rain */
+[data-theme="1999"] .bg-deco::before {
+    content: "";
+    position: absolute; left: 0; top: -100vh; width: 100%; height: 200vh;
+    background-image: linear-gradient(transparent, rgba(200, 200, 200, 0.1) 40%, transparent);
+    background-size: 1px 150px; 
+    animation: rainFall 1.5s linear infinite;
+    opacity: 0.3;
+}
+
+/* Floating Words */
+[data-theme="1999"] body::before {
+    content: "THE STORM // REVERSE";
+    position: fixed; top: 100px; left: 50%; transform: translateX(-50%);
+    font-family: 'Cinzel', serif; font-weight: 900; font-size: 120px;
+    color: rgba(255,255,255,0.02);
+    pointer-events: none; z-index: -1;
+    animation: floatingText 10s ease-in-out infinite;
+}

@@ -1,0 +1,989 @@
+
+/* ==========================================================================
+   THEME PRESETS: iOS, NINTENDO, TERMINAL, ETC.
+   ========================================================================== */
+
+/* --- IOS THEME (Classic Light / Glass OS) --- */
+
+/* 1. Global & Background */
+body[data-theme="ios"] {
+    background: #F2F2F7 !important; /* System Grey 6 */
+    color: #000 !important;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif !important;
+}
+
+[data-theme="ios"] .stage {
+    background-color: #F2F2F7 !important;
+    background-image: 
+        radial-gradient(circle at 50% 50%, rgba(0,122,255,0.03) 0%, transparent 60%),
+        linear-gradient(0deg, rgba(0,0,0,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px) !important;
+    background-size: 100% 100%, 40px 40px, 40px 40px !important;
+}
+
+/* Hide Dark Theme Decor */
+[data-theme="ios"] .bg-deco,
+[data-theme="ios"] .bg-topo,
+[data-theme="ios"] .bg-layer {
+    display: none !important;
+}
+
+/* 2. Sidebar (Frosted Glass) */
+[data-theme="ios"] .sidebar {
+    background: rgba(255, 255, 255, 0.75) !important;
+    backdrop-filter: blur(25px) saturate(180%) !important;
+    border-right: 1px solid rgba(0,0,0,0.1) !important;
+    box-shadow: none !important;
+}
+
+[data-theme="ios"] .sidebar-toggle-tab {
+    background: rgba(255, 255, 255, 0.8) !important;
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(0,0,0,0.1) !important;
+    color: #007AFF !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05) !important;
+    border-radius: 0 8px 8px 0 !important;
+}
+
+/* Sidebar Folders (Arrays) */
+[data-theme="ios"] .deck-faceplate {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid rgba(0,0,0,0.05) !important;
+    border-radius: 0 !important;
+    padding: 15px 20px 5px 20px !important;
+    box-shadow: none !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #8E8E93 !important; /* System Grey */
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    margin-top: 10px !important;
+}
+[data-theme="ios"] .deck-faceplate:hover {
+    background: transparent !important;
+    transform: none !important;
+    color: #007AFF !important;
+}
+[data-theme="ios"] .deck-faceplate svg {
+    display: none !important; /* Hide folder icons for section header look */
+}
+
+/* Sidebar Items (Character Layers) */
+[data-theme="ios"] .sidebar-tape {
+    background: #FFF !important;
+    border: none !important;
+    border-radius: 12px !important;
+    margin: 6px 16px !important;
+    padding: 12px !important;
+    color: #000 !important;
+    font-weight: 500 !important;
+    transition: all 0.2s !important;
+    height: auto !important;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02) !important;
+    display: flex !important;
+    align-items: center !important;
+}
+[data-theme="ios"] .sidebar-tape:hover {
+    background: #F2F2F7 !important;
+    transform: scale(1.02) !important;
+}
+[data-theme="ios"] .sidebar-tape.active {
+    background: #007AFF !important;
+    color: #FFF !important;
+    box-shadow: 0 4px 12px rgba(0,122,255,0.3) !important;
+}
+[data-theme="ios"] .sidebar-tape.active div[style*="background"] {
+    background: rgba(255,255,255,0.2) !important;
+}
+[data-theme="ios"] .sidebar-tape.active span {
+    color: #FFF !important;
+}
+[data-theme="ios"] .sidebar-tape.active svg {
+    color: #FFF !important;
+}
+
+/* 3. Modals (Glass Cards) */
+[data-theme="ios"] .modal-box {
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(40px) saturate(180%) !important;
+    border: 1px solid rgba(255,255,255,0.5) !important;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15) !important;
+    border-radius: 20px !important;
+    color: #000 !important;
+}
+[data-theme="ios"] .modal-header {
+    background: rgba(255,255,255,0.5) !important;
+    border-bottom: 1px solid rgba(0,0,0,0.05) !important;
+}
+[data-theme="ios"] .modal-title { color: #000 !important; font-weight: 600 !important; }
+[data-theme="ios"] .modal-close { color: #888 !important; background: rgba(0,0,0,0.05) !important; border-radius: 50% !important; }
+
+/* Inputs & Buttons */
+[data-theme="ios"] input, 
+[data-theme="ios"] textarea, 
+[data-theme="ios"] select {
+    background: #FFF !important;
+    border: 1px solid #E5E5EA !important;
+    color: #000 !important;
+    border-radius: 10px !important;
+}
+[data-theme="ios"] .btn {
+    background: #FFF !important;
+    border: 1px solid #E5E5EA !important;
+    color: #007AFF !important;
+    border-radius: 10px !important;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05) !important;
+}
+[data-theme="ios"] .btn.primary {
+    background: #007AFF !important;
+    color: #FFF !important;
+    border: none !important;
+    box-shadow: 0 4px 10px rgba(0,122,255,0.3) !important;
+}
+
+/* 4. Stage Nodes */
+
+/* ROOT NODE: iOS Contact Card (Horizontal Banner) */
+[data-theme="ios"] .node.root {
+    width: 600px; height: 220px; /* Long Landscape Card */
+    background: transparent !important; border: none !important; box-shadow: none !important;
+    padding: 0 !important; overflow: visible !important;
+}
+
+.ios-contact-card {
+    width: 100%; height: 100%;
+    background: #FFF;
+    border-radius: 28px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+    display: flex; flex-direction: row;
+    overflow: hidden;
+    position: relative;
+    color: #000;
+}
+
+/* Status Bar */
+.ios-status-bar {
+    height: 24px; display: flex; align-items: center; justify-content: flex-end; padding: 0 20px;
+    font-size: 11px; color: #8E8E93; position: absolute; top: 0; right: 0; width: auto; z-index: 10;
+    background: transparent;
+    gap: 8px;
+}
+.ios-dynamic-island { display: none; }
+
+/* Content Area */
+.ios-card-content {
+    flex: 1; display: flex; flex-direction: row;
+    align-items: center; 
+    padding: 20px 30px;
+    background: linear-gradient(120deg, #F9F9F9 0%, #FFF 50%);
+    gap: 25px;
+}
+
+/* Left: Avatar */
+.ios-avatar-container {
+    width: 140px; height: 140px; border-radius: 50%; 
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    position: relative;
+    background: #FFF;
+    flex-shrink: 0;
+    border: 4px solid #FFF;
+    overflow: visible; /* Allow buttons to float */
+}
+.ios-avatar-img {
+    width: 100%; height: 100%; object-fit: contain; border-radius: 50%;
+    overflow: hidden; /* Mask image content */
+    position: relative;
+}
+.ios-avatar-placeholder {
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    background: #F2F2F7; color: #C7C7CC; border-radius: 50%;
+    flex-direction: column; gap: 5px;
+}
+.ios-edit-btn {
+    position: absolute; bottom: 0; right: 0; background: #007AFF; color: #FFF;
+    font-size: 10px; font-weight: 600; padding: 4px 10px; border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15); cursor: pointer;
+    border: 2px solid #FFF;
+}
+
+/* Right: Info Stack */
+.ios-info-stack {
+    flex: 1;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    padding-bottom: 25px; /* Shift content up */
+}
+
+.ios-name-group {
+    display: flex; flex-direction: column;
+    text-align: left;
+    width: 100%;
+    gap: 6px;
+}
+
+.ios-name-input {
+    font-size: 32px; font-weight: 700; text-align: left; 
+    border: none !important; background: transparent !important;
+    width: 100%; margin-bottom: 0;
+    letter-spacing: -0.8px;
+    color: #000;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+}
+
+.ios-subtitle {
+    font-size: 11px; color: #86868b; 
+    font-weight: 600;
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #F2F2F7;
+    padding: 4px 10px;
+    border-radius: 8px;
+    width: fit-content;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Optimization for EditableImage Controls in iOS Theme */
+.ios-avatar-img > div[style*="top: 6"] {
+    top: 5px !important; right: auto !important; left: 50% !important; transform: translateX(-50%) !important;
+    gap: 12px !important;
+}
+.ios-avatar-img > div[style*="top: 6"] > div {
+    background: rgba(255, 255, 255, 0.95) !important;
+    color: #000 !important;
+    border-radius: 50% !important;
+    width: 28px !important; height: 28px !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2) !important;
+    border: none !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+/* Hide Upload/Camera Icon when Image Exists (User Request) */
+/* Empty rule removed */
+
+.ios-edit-btn {
+    position: absolute; bottom: 6px; right: 6px; 
+    background: #E5E5EA; color: #000;
+    width: 32px; height: 32px; 
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15); cursor: pointer;
+    border: 3px solid #FFF;
+    z-index: 20;
+    opacity: 0; /* Hidden by default */
+    transform: scale(0.8);
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.ios-avatar-container:hover .ios-edit-btn {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Action Row Removed */
+
+/* FOLDER NODE: Mac Mini Style */
+[data-theme="ios"] .node.folder {
+    width: 240px !important; height: 60px !important;
+    background: transparent !important; border: none !important; box-shadow: none !important;
+    padding: 0 !important; overflow: visible !important;
+}
+.ios-projector .nas-base-unit {
+    width: 100%; height: 100%;
+    background: linear-gradient(180deg, #F5F5F7 0%, #D1D1D6 100%);
+    border: 1px solid #C6C6C8;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.8);
+    display: flex; align-items: center; padding: 0 15px;
+}
+.ios-mac-logo {
+    width: 32px; height: 32px; background: #000; color: #FFF; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; margin-right: 12px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.ios-projector .nas-panel-main {
+    flex: 1; display: flex; flex-direction: column; justify-content: center;
+}
+.ios-projector .nas-label-top {
+    font-size: 9px; font-weight: 600; color: #8E8E93; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.ios-projector .nas-lcd-input {
+    font-size: 16px; font-weight: 600; color: #1C1C1E; background: transparent; border: none;
+    width: 100%;
+}
+.ios-projector .nas-lights-col { display: none; }
+.ios-projector .nas-holo-cone { display: none; } /* Hide hologram for cleaner look */
+
+
+/* Normal Node - iOS Notification Style (Horizontal) */
+[data-theme="ios"] .node.normal {
+    width: 300px !important; height: 80px !important;
+    background: transparent !important; border: none !important; box-shadow: none !important;
+    padding: 0 !important; overflow: visible !important;
+}
+.ios-glass-widget {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    border: 1px solid rgba(255,255,255,0.6);
+    color: #000;
+    display: flex; 
+    flex-direction: row; /* Horizontal Layout */
+    align-items: center;
+    padding: 10px 14px;
+    gap: 14px;
+    height: 100%;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.ios-glass-widget:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    z-index: 10;
+}
+
+/* Icon Box */
+.ios-widget-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: #FFF;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    font-size: 20px;
+}
+.ios-widget-icon svg { width: 22px; height: 22px; }
+
+/* Content Area */
+.ios-widget-content {
+    flex: 1;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    height: 100%;
+}
+
+.ios-widget-label {
+    color: #8E8E93; 
+    font-weight: 600; 
+    font-size: 11px; 
+    text-transform: uppercase; 
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+}
+
+.ios-widget-val { 
+    color: #000; 
+    font-weight: 600; 
+    font-size: 16px;
+    background: transparent;
+    border: none;
+    outline: none;
+    width: 100%;
+    resize: none;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.3;
+    padding: 0;
+    margin: 0;
+    height: 40px; /* Limit text height */
+}
+
+/* AI Badge */
+.ios-ai-badge {
+    position: absolute;
+    top: 8px; right: 8px;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    background: rgba(0,0,0,0.05) !important; /* Override inline */
+    color: #007AFF !important;
+    transition: 0.2s;
+}
+.ios-ai-badge:hover {
+    background: #007AFF !important;
+    color: #FFF !important;
+}
+
+/* Cables */
+[data-theme="ios"] .cable-line { stroke: #C7C7CC; stroke-width: 2px; }
+[data-theme="ios"] .cable-flow-active { stroke: #007AFF; stroke-width: 3px; }
+
+/* Context Menu */
+[data-theme="ios"] .context-menu {
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(0,0,0,0.1) !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+    border-radius: 12px !important;
+    padding: 6px !important;
+}
+[data-theme="ios"] .context-item {
+    color: #000 !important;
+    border-radius: 6px !important;
+}
+[data-theme="ios"] .context-item:hover {
+    background: #007AFF !important;
+    color: #FFF !important;
+}
+
+/* Toolbar & Hintbar */
+[data-theme="ios"] .map-toolbar {
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(0,0,0,0.1) !important;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1) !important;
+    border-radius: 100px !important;
+}
+[data-theme="ios"] .map-tool { color: #555 !important; }
+[data-theme="ios"] .map-tool.active { background: #007AFF !important; color: #FFF !important; }
+
+[data-theme="ios"] .hint-bar {
+    background: rgba(255, 255, 255, 0.9) !important;
+    border-top: 1px solid rgba(0,0,0,0.1) !important;
+    color: #888 !important;
+}
+
+
+/* --- NINTENDO THEME (F-COM INDUSTRIAL) --- */
+[data-theme="nintendo"] .deck-faceplate { 
+    background: linear-gradient(to bottom, #EEE4DA, #DCCEC0);
+    border: 1px solid #BDBDBD; border-bottom: 2px solid #888;
+    border-left: 4px solid #D32F2F; /* Red Accent Stripe */
+    border-radius: 2px; padding: 10px; 
+    font-weight: 700; color: #333; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05); 
+}
+[data-theme="nintendo"] .deck-faceplate:hover { background: #FFF; transform: translateX(2px); }
+
+[data-theme="nintendo"] .sidebar-tape { 
+    background: #F8F8F8; border-bottom: 1px solid #DDD;
+    padding: 8px 12px; margin-bottom: 2px; display: flex; align-items: center; 
+    font-family: var(--font-code); font-size: 10px; color: #555;
+    transition: 0.1s;
+}
+[data-theme="nintendo"] .sidebar-tape:hover { background: #FFF; color: #D32F2F; border-left: 2px solid #D32F2F; }
+[data-theme="nintendo"] .sidebar-tape.active { background: #D32F2F; color: #FFF; font-weight: 800; border-color: #B71C1C; }
+
+[data-theme="nintendo"] .context-menu { background: #F2F2F2; border: 1px solid #CCC; box-shadow: 4px 4px 0 rgba(0,0,0,0.15); border-radius: 2px; padding: 4px; }
+[data-theme="nintendo"] .context-item { font-family: var(--font-code); font-size: 10px; padding: 8px; border-radius: 2px; }
+[data-theme="nintendo"] .context-item:hover { background: #D32F2F; color: #FFF; }
+
+[data-theme="nintendo"] .modal-box { border: 2px solid #D32F2F; background: #F5F5F0; box-shadow: 10px 10px 0 rgba(0,0,0,0.2); border-radius: 4px; }
+[data-theme="nintendo"] .modal-header { background: #D32F2F; color: #FFF; border-bottom: 2px solid #B71C1C; font-family: var(--font-ui); font-weight: 800; padding: 15px; }
+
+[data-theme="nintendo"] .btn { 
+    background: #EAEAEA; border: 1px solid #CCC; border-radius: 2px;
+    font-family: var(--font-code); font-size: 10px; color: #333; font-weight: 700;
+}
+[data-theme="nintendo"] .btn:hover { background: #FFF; border-color: #999; }
+[data-theme="nintendo"] .btn.primary { background: #D32F2F; border-color: #B71C1C; color: #FFF; box-shadow: 0 2px 5px rgba(211, 47, 47, 0.3); }
+
+[data-theme="nintendo"] .cable-line { stroke: #D4AF37; stroke-width: 2px; } /* Gold Cables */
+[data-theme="nintendo"] .cable-flow-active { stroke: #D32F2F; stroke-width: 3px; }
+
+/* --- NINTENDO TOOLBAR & HINTBAR --- */
+[data-theme="nintendo"] .map-toolbar {
+    position: fixed;
+    top: 20px;
+    left: calc(50% + 131px);
+    transform: translateX(-50%);
+    transition: left 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    z-index: 2000;
+    background: #EAEAEA;
+    border: 1px solid #CCC;
+    border-radius: 4px;
+    padding: 6px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+[data-theme="nintendo"][data-sidebar="collapsed"] .map-toolbar {
+    left: 50%;
+}
+[data-theme="nintendo"] .hint-bar {
+    position: fixed;
+    bottom: 20px;
+    left: 262px;
+    right: 0;
+    width: auto;
+    transition: left 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    z-index: 900;
+    background: #F8F8F8;
+    border-top: 2px solid #D32F2F;
+    color: #333;
+    font-family: var(--font-code);
+}
+[data-theme="nintendo"][data-sidebar="collapsed"] .hint-bar {
+    left: 0;
+}
+
+/* --- ROOT NODE: F-COM TERMINAL (Portable Mainframe) --- */
+[data-theme="nintendo"] .node.root { 
+    background: transparent; border: none; box-shadow: none; padding: 0; overflow: visible;
+}
+
+.fcom-terminal-card {
+    width: 100%; height: 100%;
+    background: #F0F0E8; /* Bone White Plastic */
+    border-radius: 12px;
+    display: flex; flex-direction: column;
+    box-shadow: 
+        0 20px 50px rgba(0,0,0,0.15),
+        inset 0 1px 0 rgba(255,255,255,0.8),
+        inset 0 -4px 0 rgba(0,0,0,0.05); /* Plastic Thickness */
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #D1D1D1;
+}
+
+/* Red stripe decoration */
+.fcom-terminal-card::before {
+    content: ''; position: absolute; top: 20px; left: 0; width: 4px; height: 60px;
+    background: #D32F2F;
+}
+
+.fcom-terminal-screen-bezel {
+    height: 180px; width: 100%;
+    background: #111;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    border-bottom: 4px solid #D32F2F; /* The iconic red stripe */
+}
+
+.fcom-screen-glass {
+    width: 100%; height: 100%;
+    background: #000;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #333;
+}
+.fcom-screen-img { width: 100%; height: 100%; object-fit: contain; opacity: 0.9; }
+.fcom-screen-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #D4AF37; gap: 10px; cursor: pointer; }
+.fcom-screen-placeholder span { font-family: var(--font-code); font-size: 10px; letter-spacing: 2px; }
+.fcom-screen-scanlines { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.5), rgba(0,0,0,0.5) 1px, transparent 1px, transparent 3px); pointer-events: none; opacity: 0.3; }
+.fcom-screen-glare { position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient(135deg, rgba(255,255,255,0.05) 40%, transparent 45%); pointer-events: none; }
+
+.fcom-control-deck {
+    flex: 1; padding: 20px;
+    background: linear-gradient(to bottom, #E8E8E0, #DCDCD4);
+    display: flex; flex-direction: column;
+    gap: 15px;
+}
+
+.fcom-deck-label-row { display: flex; justify-content: space-between; align-items: center; }
+.fcom-model-no { font-family: 'Rajdhani', sans-serif; font-weight: 700; color: #888; font-size: 10px; letter-spacing: 1px; }
+.fcom-power-led { width: 6px; height: 6px; background: #330000; border-radius: 50%; box-shadow: inset 0 1px 1px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.2); }
+.fcom-power-led.on { background: #FF0000; box-shadow: 0 0 6px #FF0000; }
+
+.fcom-name-input {
+    font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 24px;
+    color: #212121; background: transparent; border: none; border-bottom: 2px solid #D4AF37;
+    padding: 5px 0; outline: none; width: 100%;
+}
+
+/* Gold Plate Area */
+.fcom-deco-stripes {
+    height: 12px; width: 100%;
+    background: repeating-linear-gradient(90deg, #D4AF37, #D4AF37 2px, transparent 2px, transparent 4px);
+    opacity: 0.3;
+}
+
+.fcom-stats-module {
+    margin-top: auto;
+    display: flex; gap: 15px;
+}
+.fcom-stat-row { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.fcom-stat-row .label { font-size: 9px; font-weight: 700; color: #555; }
+.fcom-stat-row .bar-track { height: 6px; background: #CCC; border-radius: 2px; overflow: hidden; }
+.fcom-stat-row .bar-fill { height: 100%; }
+
+/* --- FOLDER NODE: F-COM BUS UNIT (Gold) --- */
+[data-theme="nintendo"] .node.folder { width: 280px !important; height: 50px !important; padding: 0; border: none; background: transparent; box-shadow: none; overflow: visible; }
+
+.fcom-projector .nas-base-unit {
+    width: 280px; height: 50px;
+    background: linear-gradient(to bottom, #D4AF37, #C5A028); /* Metallic Gold */
+    border: 1px solid #B49228;
+    border-radius: 4px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.4);
+    display: flex; align-items: center; padding: 0 10px;
+}
+
+/* Black Rubber Corners */
+.fcom-projector .nas-base-unit::before {
+    content: ''; position: absolute; left: -2px; top: 50%; transform: translateY(-50%);
+    width: 6px; height: 30px; background: #212121; border-radius: 2px;
+}
+.fcom-projector .nas-base-unit::after {
+    content: ''; position: absolute; right: -2px; top: 50%; transform: translateY(-50%);
+    width: 6px; height: 30px; background: #212121; border-radius: 2px;
+}
+
+.fcom-projector .nas-lens-section {
+    width: 30px; height: 30px; background: #111; border: 1px solid #333;
+    border-radius: 50%; margin-right: 12px; display: flex; align-items: center; justify-content: center;
+}
+.fcom-projector .nas-lens-glass {
+    width: 14px; height: 14px; background: #FFB300; /* Amber Lens */
+    border-radius: 50%; box-shadow: 0 0 8px #FFB300;
+}
+
+.fcom-projector .nas-panel-main {
+    flex: 1; display: flex; flex-direction: column;
+}
+.fcom-projector .nas-label-top {
+    font-family: var(--font-code); font-size: 8px; color: #5D4037; font-weight: 700; letter-spacing: 1px;
+}
+.fcom-projector .nas-lcd-housing {
+    background: #212121; border: 1px solid #444; padding: 2px;
+}
+.fcom-projector .nas-lcd-screen {
+    background: #111; height: 18px;
+}
+.fcom-projector .nas-lcd-input {
+    color: #FFB300; font-family: var(--font-code); font-size: 10px;
+    text-shadow: 0 0 2px #FFB300;
+}
+.fcom-projector .nas-scanline-field {
+    /* Amber Beam */
+    background: linear-gradient(to top, rgba(255, 179, 0, 0.15) 0%, transparent 100%);
+}
+.fcom-projector .nas-placeholder-icon {
+    color: #FFB300;
+}
+
+/* --- NORMAL NODE: F-COM MEMORY CHIP (White/Red) --- */
+[data-theme="nintendo"] .node.normal { width: 160px !important; height: 80px !important; padding: 0; background: transparent; border: none; box-shadow: none; overflow: visible; }
+
+.fcom-memory-chip {
+    width: 100%; height: 100%;
+    background: #FFF;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #E0E0E0;
+    display: flex; flex-direction: column;
+}
+
+/* Red Corner Dip (Famicom Controller Style) */
+.fcom-chip-corner {
+    position: absolute; top: 0; right: 0;
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, transparent 50%, #D32F2F 50%);
+    pointer-events: none;
+}
+
+.fcom-chip-header {
+    height: 24px; background: #F8F8F8; border-bottom: 1px solid #EEE;
+    display: flex; align-items: center; padding: 0 8px; justify-content: space-between;
+}
+.fcom-chip-id { font-size: 9px; font-weight: 700; color: #999; font-family: var(--font-code); }
+.fcom-chip-icon { color: #333; }
+
+.fcom-chip-body { flex: 1; padding: 8px; }
+.fcom-chip-input {
+    width: 100%; height: 100%; border: none; background: transparent; outline: none; resize: none;
+    font-family: 'Rajdhani', sans-serif; font-weight: 600; color: #333; font-size: 12px;
+}
+
+.fcom-ai-dot {
+    position: absolute; bottom: 6px; right: 6px;
+    width: 12px; height: 12px; display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+}
+.fcom-ai-dot .dot {
+    width: 6px; height: 6px; background: #D32F2F; border-radius: 50%; opacity: 0.5; transition: 0.2s;
+}
+.fcom-ai-dot:hover .dot { opacity: 1; transform: scale(1.2); }
+
+/* --- TERMINAL THEME --- */
+[data-theme="terminal"] .context-menu { box-shadow: 0 0 10px var(--ef-accent-primary); }
+[data-theme="terminal"] .context-item:hover { background: var(--ef-accent-primary); color: #000; }
+
+[data-theme="terminal"] .map-toolbar {
+    position: fixed;
+    top: 20px;
+    left: calc(50% + 131px);
+    transform: translateX(-50%);
+    transition: left 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    z-index: 2000;
+    background: #000;
+    border: 1px solid var(--ef-accent-primary);
+    box-shadow: 0 0 10px var(--ef-accent-primary);
+    padding: 6px;
+    border-radius: 0;
+}
+[data-theme="terminal"][data-sidebar="collapsed"] .map-toolbar {
+    left: 50%;
+}
+
+[data-theme="terminal"] .hint-bar { 
+    border-top: 1px solid var(--ef-accent-primary); 
+    background: #000; 
+    color: var(--ef-accent-primary);
+    position: fixed;
+    bottom: 20px;
+    left: 262px;
+    right: 0;
+    width: auto;
+    transition: left 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    z-index: 900;
+}
+[data-theme="terminal"][data-sidebar="collapsed"] .hint-bar {
+    left: 0;
+}
+
+/* --- ARCHIVE / BLUEPRINT THEME (REFACTORED: BUREAU OF CONTROL STYLE) --- */
+/* Brutalist, Concrete, Red Accents, Typewriter Fonts */
+
+/* Sidebar Background */
+[data-theme="blueprint"] .sidebar {
+    background: #1A1A1A; /* Dark Concrete */
+    border-right: 1px solid #333;
+}
+
+/* Sidebar Tape (The Red Strips) */
+[data-theme="blueprint"] .sidebar-tape { 
+    background: #333; 
+    border: none;
+    border-left: 2px solid #555;
+    padding: 12px; margin-bottom: 4px;
+    font-family: 'Courier New', Courier, monospace; 
+    font-size: 11px; font-weight: 700; color: #BBB;
+    transition: all 0.2s;
+    position: relative;
+    clip-path: none; /* Remove hole punch shape */
+    box-shadow: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+[data-theme="blueprint"] .sidebar-tape::after { display: none; }
+
+[data-theme="blueprint"] .sidebar-tape:hover { 
+    background: #222;
+    color: #FFF;
+    border-left-color: #FF3333;
+}
+
+[data-theme="blueprint"] .sidebar-tape.active { 
+    background: #E0E0E0; /* White Paper */
+    color: #000;
+    border-left: 4px solid #FF3333; /* Bureau Red */
+    font-weight: 900;
+}
+
+[data-theme="blueprint"] .context-menu {
+    background: #E0E0E0;
+    border: 2px solid #111;
+    box-shadow: 10px 10px 0 rgba(0,0,0,0.5);
+    color: #000;
+}
+[data-theme="blueprint"] .context-item {
+    font-family: 'Courier New', monospace; font-weight: 700;
+    border-bottom: 1px solid #CCC;
+    color: #333;
+}
+[data-theme="blueprint"] .context-item:hover {
+    background: #FF3333; color: #FFF;
+}
+
+/* --- BLUEPRINT TOOLBAR & HINTBAR --- */
+[data-theme="blueprint"] .map-toolbar {
+    background: #E0E0E0;
+    border: 2px solid #111;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.5);
+    border-radius: 0;
+}
+[data-theme="blueprint"] .hint-bar {
+    background: #111;
+    border-top: 2px solid #FF3333; 
+    color: #FFF;
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Archive Root Node (Classified Dossier) */
+[data-theme="blueprint"] .node.root {
+    background: transparent; border: none; box-shadow: none; padding: 0; overflow: visible;
+}
+
+.arc-root-card {
+    width: 100%; height: 100%;
+    background: #F0F0E8; /* Aged Paper */
+    border: 1px solid #CCC;
+    display: flex; flex-direction: column;
+    box-shadow: 
+        0 1px 0 #FFF inset,
+        0 20px 40px rgba(0,0,0,0.4),
+        0 0 0 1px rgba(0,0,0,0.1);
+    font-family: 'Courier New', Courier, monospace;
+    position: relative;
+    color: #111;
+}
+
+/* Red "Classified" Header */
+.arc-header-marquee {
+    height: 32px; background: repeating-linear-gradient(45deg, #FF3333, #FF3333 10px, #CC0000 10px, #CC0000 20px); 
+    color: #FFF;
+    overflow: hidden; display: flex; align-items: center; justify-content: center;
+    border-bottom: 2px solid #111;
+}
+.arc-marquee-content {
+    white-space: nowrap;
+    font-size: 14px; font-weight: 900; text-transform: uppercase;
+    letter-spacing: 4px;
+    animation: none; /* Static */
+    padding: 0;
+    text-shadow: 0 1px 0 rgba(0,0,0,0.2);
+}
+.arc-marquee-content span { display: none; }
+.arc-marquee-content::after { content: "TOP SECRET // EYES ONLY"; }
+
+/* Main Title Area */
+.arc-main-title-block {
+    padding: 25px 30px;
+    border-bottom: 2px solid #111;
+    background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTAgMGg0MHY0MEgwVjB6IiBmaWxsPSIjRjBGMEU4IiBmaWxsLW9wYWNpdHk9IjEiLz48Y2lyY2xlIGN4PSIyIiBjeT0iMiIgcj0iMSIgZmlsbD0iIzAwMCIgZmlsbC1vcGFjaXR5PSIwLjA1Ii8+PC9zdmc+');
+}
+.arc-label-tiny {
+    font-size: 10px; font-weight: 700; text-transform: uppercase; margin-bottom: 5px; 
+    color: #FF3333; letter-spacing: 2px;
+}
+.arc-title-input {
+    font-size: 42px; font-weight: 700; letter-spacing: -1px; line-height: 1;
+    width: 100%; background: transparent; border: none; outline: none;
+    color: #111; padding: 0; margin: 0;
+    text-transform: uppercase;
+    font-family: 'Courier New', monospace;
+}
+
+/* Grid Body (Photo + Index) */
+.arc-grid-body {
+    flex: 1; display: flex;
+    border-bottom: 1px solid #CCC;
+}
+.arc-col-left {
+    width: 120px; border-right: 1px solid #CCC;
+    display: flex; align-items: center; justify-content: center; 
+    background: #E8E8E0;
+    flex-direction: column;
+    gap: 10px;
+}
+.arc-big-index {
+    font-size: 60px; font-weight: 900; line-height: 0.8; color: #CCC;
+    transform: rotate(-90deg);
+}
+
+.arc-col-right {
+    flex: 1; background: #DCDCDC; position: relative; overflow: hidden; cursor: pointer;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+}
+.arc-col-right:hover .arc-img-cover { filter: grayscale(100%) contrast(1.1) brightness(1.1); }
+.arc-img-cover { 
+    width: 100%; height: 100%; object-fit: contain; transition: 0.3s; 
+    filter: grayscale(100%) contrast(1.2); /* Black and White Photo */
+    mix-blend-mode: multiply;
+}
+.arc-img-placeholder {
+    width: 100%; height: 100%; display: flex; flex-direction: column; 
+    align-items: center; justify-content: center; color: #888;
+    background: #E0E0D8;
+}
+.arc-placeholder-bars { display: none; }
+
+/* Footer */
+.arc-footer {
+    height: 45px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px;
+    background: #F0F0E8;
+    font-family: 'Courier New', monospace;
+}
+.arc-meta-item { font-size: 11px; color: #333; }
+.arc-meta-item span { color: #888; margin-right: 5px; font-weight: 700; }
+.arc-meta-item strong { font-weight: 700; text-transform: uppercase; color: #FF3333; }
+
+.arc-tag-black { 
+    background: transparent; color: #111; 
+    font-size: 10px; font-weight: 700; 
+    padding: 4px 8px; text-transform: uppercase; 
+    border: 2px solid #111;
+    letter-spacing: 1px;
+}
+
+/* --- ARCHIVE FOLDER (Black File Box) --- */
+[data-theme="blueprint"] .node.folder { width: 400px !important; height: 60px !important; padding: 0; border: none; background: transparent; overflow: visible; box-shadow: none; }
+
+.arc-projector .nas-base-unit {
+    width: 400px; height: 60px;
+    background: #1A1A1A; /* Dark Box */
+    border: 1px solid #333;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    border-radius: 2px;
+    display: flex; align-items: center; padding: 0 20px;
+    color: #FFF;
+}
+.arc-projector .nas-lcd-input {
+    font-family: 'Courier New', monospace; font-weight: 700; font-size: 20px; 
+    color: #FFF; letter-spacing: 1px; text-transform: uppercase;
+}
+.arc-label-block {
+    font-size: 10px; font-weight: 700; border-right: 1px solid #555; 
+    padding-right: 15px; margin-right: 15px; height: 24px; line-height: 24px; color: #FF3333;
+    opacity: 1;
+}
+
+/* --- ARCHIVE INDEX CARD (Normal Node) --- */
+[data-theme="blueprint"] .node.normal { width: 220px !important; height: 120px !important; padding: 0; background: transparent; border: none; box-shadow: none; overflow: visible; }
+
+.arc-index-card {
+    width: 100%; height: 100%;
+    background: #F0F0E8; /* Paper White */
+    border: 1px solid #CCC;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    display: flex; flex-direction: column;
+    padding: 12px;
+    font-family: 'Courier New', monospace;
+    color: #111;
+    transform: rotate(-1deg); /* Slight organic tilt */
+}
+
+.arc-card-header {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;
+    border-bottom: 1px solid #CCC; padding-bottom: 5px;
+}
+.arc-hole-punch {
+    width: 6px; height: 6px; border-radius: 50%; background: #DDD; 
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.2);
+}
+.arc-card-meta {
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #FF3333;
+}
+.arc-card-ai { cursor: pointer; opacity: 0.5; color: #111; }
+.arc-card-ai:hover { opacity: 1; color: #FF3333; }
+
+.arc-card-body { flex: 1; }
+.arc-card-input {
+    width: 100%; height: 100%; border: none; outline: none; resize: none; background: transparent;
+    font-family: 'Courier New', monospace; font-weight: 400; font-size: 11px; line-height: 1.4;
+    color: #111;
+}
+
+.arc-card-footer {
+    border-top: none; padding-top: 0; margin-top: 5px; 
+    display: flex; justify-content: flex-end; align-items: center;
+}
+.arc-footer-line { display: none; }
+.arc-id-tiny { font-size: 9px; opacity: 0.5; color: #888; }
+
+/* Cable Update */
+[data-theme="blueprint"] .cable-line { stroke: #888; stroke-width: 1px; stroke-dasharray: 4,4; } 
+[data-theme="blueprint"] .cable-flow-active { stroke: #FF3333; stroke-dasharray: none; stroke-width: 2px; }

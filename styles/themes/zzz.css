@@ -1,0 +1,718 @@
+
+/* ==========================================================================
+   THEME: ZZZ (ZENLESS ZONE ZERO)
+   ========================================================================== */
+
+/* --- CSS VARIABLES OVERRIDE --- */
+/* 主题色调整为用户指定的黄绿色 */
+[data-theme="zzz"] {
+    --ef-accent-primary: #C7EC25;  /* RGB(199, 236, 37) */
+    --ef-accent-secondary: #D4F52A; /* 稍亮的变体 */
+    --ef-text-secondary: #666;     /* 提高灰色文字对比度 */
+    --ef-text-muted: #888;         /* 提高 muted 文字对比度 */
+}
+
+/* --- SIDEBAR --- */
+[data-theme="zzz"] .sidebar { background: #000; border-right: 2px solid #333; padding: 0; }
+
+/* 
+   UPDATED: Softer Header Color 
+   Changed from neon #FF3300 to a slightly desaturated/deeper orange-red (#E64A19).
+   This reduces eye strain while maintaining the brand feel.
+*/
+[data-theme="zzz"] .logo-area { 
+    background: #E64A19; 
+    background-image: linear-gradient(135deg, #E64A19 0%, #D84315 100%);
+    color: #000; 
+    border-bottom: none; 
+    padding: 30px 20px 45px 20px; 
+    position: relative; 
+    clip-path: polygon(0 0, 100% 0, 100% 82%, 88% 100%, 0 100%); 
+    margin-bottom: 0; 
+    overflow: hidden; 
+}
+[data-theme="zzz"] .logo-area::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0,0,0,0.03) 10px, rgba(0,0,0,0.03) 20px); pointer-events: none; z-index: 0; }
+[data-theme="zzz"] .logo-area::after { content: 'REC ●'; position: absolute; top: 15px; right: 15px; font-family: var(--font-code); font-weight: 900; font-size: 10px; color: #000; animation: zzzBlink 1s infinite; opacity: 0.6; }
+[data-theme="zzz"] .app-title { font-style: italic; font-size: 36px; line-height: 0.85; transform: skewX(-5deg); text-shadow: 2px 2px 0 rgba(255,255,255,0.2); margin-bottom: 8px; position: relative; z-index: 2; }
+[data-theme="zzz"] .app-sub { color: #FFF; background: #000; display: inline-flex; padding: 3px 8px; font-weight: 900; font-size: 11px; transform: skewX(-10deg); box-shadow: 3px 3px 0 rgba(255,255,255,0.3); position: relative; z-index: 2; }
+[data-theme="zzz"] .app-sub.mode-trigger:hover { background: #222; }
+[data-theme="zzz"] .app-sub .mode-display { color: #FFEE00; }
+[data-theme="zzz"] .sidebar > div:nth-of-type(3) { margin: 10px 15px 0 15px !important; padding: 0 5px 10px 5px !important; }
+[data-theme="zzz"] .zzz-separator-line { border-bottom: 2px dashed #333; margin: 5px 20px 15px 20px; }
+
+/* 
+   UPDATED: Sidebar List Layout Fix
+   Reset margin to 0 to prevent overflow caused by default negative margins in sidebar.css.
+   Adjusted padding to fit content safely within 260px.
+*/
+[data-theme="zzz"] #project-list { 
+    padding: 5px 12px; 
+    margin: 0; 
+    width: 100%; 
+    background: #000; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px; 
+}
+
+[data-theme="zzz"] .sidebar-toggle-tab { background: #000; border-color: #333; color: #fff; top: 40px; transform: none; border-left: 2px solid #333; }
+[data-theme="zzz"] .sidebar-controls { background: #000; border-top: 2px solid #222; padding: 20px 15px; margin-top: auto; position: relative; gap: 12px; }
+[data-theme="zzz"] .sidebar-controls::before { content: 'SYS_OP //'; position: absolute; top: -10px; right: 10px; background: #000; padding: 0 5px; font-family: var(--font-code); font-size: 9px; color: #444; font-weight: 700; border: 1px solid #222; }
+[data-theme="zzz"] .control-grid { gap: 12px; margin-bottom: 0; }
+
+/* ZZZ BUTTONS - AGGRESSIVE & GLITCHY */
+[data-theme="zzz"] .btn { 
+    background: #0F0F0F; 
+    border: 1px solid #333; 
+    color: #777; 
+    border-radius: 2px; 
+    font-family: var(--font-ui); 
+    font-weight: 800; 
+    font-size: 13px; 
+    text-transform: uppercase; 
+    letter-spacing: 0.5px; 
+    height: 44px; 
+    position: relative; 
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%); 
+    transition: all 0.1s cubic-bezier(0, 0, 0.2, 1); 
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.5); 
+    display: flex; align-items: center; justify-content: center;
+    overflow: visible; /* Allow pseudo elements to pop */
+}
+
+/* Hover Glitch Stripe */
+[data-theme="zzz"] .btn::before {
+    content: '';
+    position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+    background: repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(0,0,0,0.2) 5px, rgba(0,0,0,0.2) 10px);
+    z-index: 0;
+    transition: 0.3s;
+    pointer-events: none;
+}
+
+[data-theme="zzz"] .btn:hover { 
+    background: var(--ef-accent-primary); 
+    color: #000; 
+    border-color: var(--ef-accent-primary); 
+    box-shadow: 0 0 15px rgba(204, 255, 0, 0.4), inset 0 0 0 2px #000; 
+    transform: translateY(-2px) skewX(-2deg); 
+    z-index: 10; 
+}
+
+[data-theme="zzz"] .btn:hover::before {
+    left: 0;
+}
+
+[data-theme="zzz"] .btn:active { 
+    transform: translateY(1px) scale(0.98); 
+    background: #FFF; 
+    border-color: #FFF; 
+}
+
+[data-theme="zzz"] .btn svg { opacity: 0.6; transition: 0.2s; width: 16px; height: 16px; margin-right: 6px; color: #999; z-index: 1; }
+[data-theme="zzz"] .btn:hover svg { opacity: 1; color: #000; }
+
+/* Primary ZZZ Button */
+[data-theme="zzz"] .btn.primary { 
+    background: var(--ef-accent-secondary); 
+    color: #000; 
+    border: none; 
+    box-shadow: 4px 4px 0 rgba(0,0,0,1); /* Retro Shadow */
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 15px 100%, 0 calc(100% - 15px));
+}
+[data-theme="zzz"] .btn.primary:hover { 
+    background: #fff; 
+    box-shadow: 6px 6px 0 rgba(0,0,0,1); 
+    transform: translate(-1px, -1px);
+}
+[data-theme="zzz"] .btn.primary:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 #000;
+}
+
+/* Monitor Unit */
+.zzz-monitor-unit { position: relative; width: 100%; box-sizing: border-box; }
+.zzz-monitor-casing { 
+    background: #141414; 
+    border: 3px solid #282828; 
+    border-radius: 14px; 
+    padding: 8px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8); 
+    position: relative; 
+    overflow: hidden; 
+    box-sizing: border-box;
+}
+.zzz-bezel-top { display: flex; justify-content: space-between; align-items: center; padding: 0 6px 8px 6px; cursor: pointer; }
+.zzz-label-video { font-family: var(--font-ui); font-weight: 900; font-size: 10px; letter-spacing: 2px; color: #555; text-transform: uppercase; }
+.zzz-power-led { width: 6px; height: 6px; border-radius: 50%; background: #333; box-shadow: inset 0 1px 1px rgba(0,0,0,0.5); transition: 0.3s; }
+.zzz-power-led.on { background: #5f5; box-shadow: 0 0 6px #5f5, 0 0 10px #5f5; }
+.zzz-power-led.standby { background: #d00; box-shadow: 0 0 4px #d00; }
+.zzz-screen-inset { background: #000; border-radius: 8px; padding: 0; border-top: 2px solid #080808; border-left: 2px solid #080808; border-bottom: 1px solid #222; border-right: 1px solid #222; cursor: pointer; overflow: hidden; position: relative; }
+.zzz-crt-screen { background-color: #000; background-image: radial-gradient(ellipse 65% 55% at 50% 50%, rgba(200, 200, 200, 0.12) 0%, transparent 85%), radial-gradient(circle at 50% 50%, #111511 0%, #050505 60%, #000000 100%); border-radius: 6px; position: relative; overflow: hidden; min-height: 40px; box-shadow: inset 0 0 10px #000; }
+.zzz-vignette-layer { position: absolute; inset: 0; pointer-events: none; z-index: 40; background: radial-gradient(circle at 50% 50%, transparent 30%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0.95) 95%); }
+.zzz-scanline-layer { position: absolute; inset: 0; pointer-events: none; z-index: 35; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.15)); background-size: 100% 4px; opacity: 0.5; }
+.zzz-screen-content { position: relative; z-index: 30; padding: 14px; color: #7f7; font-family: var(--font-code); font-size: 10px; font-weight: 700; text-shadow: 0 0 4px rgba(85, 255, 85, 0.4); }
+.zzz-screen-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; opacity: 0.9; }
+.zzz-source-name { font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #9f9; }
+.zzz-all-badge { border: 1px solid #5f5; color: #5f5; padding: 2px 6px; border-radius: 4px; font-size: 9px; font-weight: 800; display: flex; align-items: center; cursor: pointer; box-shadow: 0 0 5px rgba(85, 255, 85, 0.2); transition: 0.2s; background: rgba(0, 50, 0, 0.4); }
+.zzz-all-badge:hover { background: #5f5; color: #000; box-shadow: 0 0 10px #5f5; }
+.zzz-screen-dash { height: 1px; background-image: linear-gradient(to right, #4f4 40%, transparent 40%); background-size: 6px 1px; background-repeat: repeat-x; margin-bottom: 12px; opacity: 0.5; }
+.zzz-signal-list { display: flex; flex-direction: column; gap: 6px; }
+.zzz-screen-item { display: flex; align-items: center; gap: 10px; padding: 6px 10px; cursor: pointer; border-radius: 4px; transition: 0.1s; font-size: 11px; font-weight: 800; color: #6f6; }
+.zzz-screen-item:hover { background: rgba(85, 255, 85, 0.15); color: #fff; }
+.zzz-screen-item.active { background: #6f6; color: #000; text-shadow: none; box-shadow: 0 0 20px rgba(100, 255, 100, 0.7); transform: scale(1.02); border: none; }
+.zzz-ch-idx { opacity: 0.7; font-size: 9px; font-family: var(--font-code); }
+.zzz-screen-item.active .zzz-ch-idx { opacity: 0.9; }
+.zzz-ch-name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; letter-spacing: 0.5px; }
+.zzz-no-signal { opacity: 0.4; font-style: italic; text-align: center; padding: 10px; }
+.zzz-collapsed-dots { text-align: center; opacity: 0.5; letter-spacing: 2px; padding: 5px; }
+.zzz-bezel-bottom { display: flex; align-items: center; gap: 10px; padding: 8px 8px 2px 8px; cursor: pointer; }
+.zzz-dial-sm { width: 10px; height: 10px; background: #1a1a1a; border-radius: 50%; box-shadow: 0 1px 1px rgba(255,255,255,0.05), inset 0 1px 2px #000; }
+.zzz-vent-slots { margin-left: auto; font-size: 8px; color: #222; font-weight: 900; letter-spacing: 1px; text-shadow: 0 1px 0 rgba(255,255,255,0.05); }
+
+/* Root Sidebar Item */
+.zzz-root-item { background: #EBEBEB; border-radius: 3px; padding: 12px 14px; display: flex; align-items: center; position: relative; cursor: pointer; transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s; clip-path: polygon(0 0, 100% 0, 100% 100%, 12px 100%, 0 calc(100% - 12px)); margin-bottom: 2px; }
+.zzz-root-item:hover { transform: translateX(4px); background: #FFF; }
+.zzz-root-item.active { transform: translateX(8px); background: #FFF; box-shadow: -4px 4px 0 rgba(255, 255, 255, 0.2); }
+.zzz-triangle-indicator { font-size: 10px; margin-right: 10px; color: #000; }
+.zzz-root-content { flex: 1; display: flex; flex-direction: column; }
+.zzz-root-name { font-family: var(--font-ui); font-weight: 900; font-size: 14px; color: #000; text-transform: uppercase; letter-spacing: -0.5px; line-height: 1; }
+.zzz-live-tag { background: #C7EC25; color: #000; font-family: var(--font-code); font-size: 10px; font-weight: 900; padding: 2px 6px; margin-top: 4px; align-self: flex-start; transform: skewX(-10deg); border: 1px solid #000; }
+
+
+/* ==========================================================================
+   NODE DIMENSIONS FIX FOR ZZZ
+   ========================================================================== */
+
+/* 1. ROOT NODE */
+[data-theme="zzz"] .node.root { 
+    width: 700px !important;
+    height: 320px !important;
+    border: 5px solid #000; 
+    box-shadow: 15px 15px 0 rgba(0,0,0,0.8); 
+    padding: 0; 
+    /* Adjust handle position for thick border */
+    overflow: visible !important;
+}
+
+/* 2. NORMAL NODE (TV) */
+[data-theme="zzz"] .node.normal {
+    width: 240px !important;
+    height: 110px !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    overflow: visible !important;
+}
+
+/* 3. FOLDER NODE (HUB) - NOW PROJECTOR STYLE */
+[data-theme="zzz"] .node.folder {
+    width: 260px !important;
+    height: 60px !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    overflow: visible !important;
+}
+
+/* --- ZZZ VCR PROJECTOR STYLE --- */
+[data-theme="zzz"] .nas-base-unit {
+    background: #111;
+    border: 2px solid #333;
+    border-radius: 2px;
+    box-shadow: 8px 8px 0 rgba(0,0,0,0.8);
+    position: relative;
+    /* Yellow Hazard Stripes on Right */
+    background-image: repeating-linear-gradient(45deg, #111, #111 10px, #FBC02D 10px, #FBC02D 20px);
+    background-size: 40px 100%;
+    background-position: right top;
+    background-repeat: no-repeat;
+}
+/* Black cover for left part of VCR */
+[data-theme="zzz"] .nas-base-unit::before {
+    content: ''; position: absolute; top: 0; left: 0; width: calc(100% - 40px); height: 100%;
+    background: #151515;
+    z-index: 0;
+}
+
+[data-theme="zzz"] .nas-lens-section {
+    /* Data Port */
+    background: #000;
+    border: 2px solid #555;
+    border-radius: 0;
+    width: 40px; height: 15px;
+    position: absolute; top: -8px; left: 30px;
+    z-index: 10;
+}
+[data-theme="zzz"] .nas-lens-glass {
+    background: var(--ef-accent-primary); /* Green glow */
+    border-radius: 0;
+    width: 100%; height: 100%;
+    box-shadow: 0 0 10px var(--ef-accent-primary);
+    opacity: 0.8;
+}
+
+[data-theme="zzz"] .nas-panel-main {
+    position: relative; z-index: 5;
+    margin-right: 30px; /* Space for stripes */
+    display: flex; flex-direction: column;
+}
+[data-theme="zzz"] .nas-label-top {
+    color: #666; font-weight: 900;
+}
+[data-theme="zzz"] .nas-lcd-housing {
+    background: #000; border: 1px solid #333;
+}
+[data-theme="zzz"] .nas-lcd-screen {
+    background: #000;
+}
+[data-theme="zzz"] .nas-lcd-input {
+    color: var(--ef-accent-primary); /* Neon Green */
+    font-family: var(--font-code);
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+[data-theme="zzz"] .nas-lcd-input::placeholder { color: #333; }
+
+[data-theme="zzz"] .nas-slider-track { filter: grayscale(100%) contrast(1.5); }
+
+[data-theme="zzz"] .nas-lights-col { display: none; }
+
+[data-theme="zzz"] .nas-scanline-field {
+    background: linear-gradient(to top, rgba(204, 255, 0, 0.1) 0%, transparent 100%);
+    /* Glitchy Mask */
+    mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.5'/%3E%3C/svg%3E");
+}
+[data-theme="zzz"] .nas-placeholder-icon {
+    color: var(--ef-accent-primary); text-shadow: 0 0 5px var(--ef-accent-primary);
+}
+
+/* Handle styling for ZZZ */
+[data-theme="zzz"] .node-output-handle {
+    background: #000 !important;
+    border: 1px solid #666 !important;
+    border-radius: 0 !important;
+    width: 10px !important;
+    height: 10px !important;
+    right: -12px !important; /* Push out further */
+}
+[data-theme="zzz"] .node.normal .node-output-handle {
+    right: 20px !important; /* TV side module makes the box wide, handle connects to module */
+    z-index: 5;
+    background: #FF3300 !important;
+    border-color: #000 !important;
+}
+
+/* ==========================================================================
+   TOOLBAR & WINDOW CONTROLS (ADDED)
+   ========================================================================== */
+
+/* Map Toolbar (Top Center - Centered in Stage) */
+[data-theme="zzz"] .map-toolbar {
+    position: fixed;
+    top: 20px;
+    left: calc(50% + 131px); /* Center relative to stage (Sidebar 262px) */
+    transform: translateX(-50%);
+    z-index: 2000;
+    
+    background: #0F0F0F;
+    border: 2px solid #333;
+    padding: 6px;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    display: flex;
+    gap: 4px;
+    box-sizing: border-box;
+    transition: left 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+[data-theme="zzz"][data-sidebar="collapsed"] .map-toolbar {
+    left: 50%;
+}
+
+[data-theme="zzz"] .map-toolbar::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 10px; right: 10px;
+    height: 2px;
+    background: var(--ef-accent-primary);
+    box-shadow: 0 0 10px var(--ef-accent-primary);
+}
+
+[data-theme="zzz"] .map-tool {
+    border-radius: 2px;
+    color: #666;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    width: 32px;
+    height: 32px;
+}
+
+[data-theme="zzz"] .map-tool:hover {
+    color: #fff;
+    background: rgba(255,255,255,0.1);
+    border-color: #333;
+}
+
+[data-theme="zzz"] .map-tool.active {
+    background: var(--ef-accent-primary);
+    color: #000;
+    box-shadow: 0 0 15px rgba(204, 255, 0, 0.4);
+    border-color: var(--ef-accent-primary);
+    font-weight: bold;
+}
+
+/* Hint Bar (Bottom) */
+[data-theme="zzz"] .hint-bar {
+    position: fixed;
+    bottom: 0;
+    left: 262px; /* Sidebar width (260px) + Border (2px) */
+    right: 0;
+    z-index: 900;
+    
+    background: #000;
+    border-top: 2px solid var(--ef-accent-primary);
+    color: var(--ef-accent-primary);
+    font-family: var(--font-code);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.8);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    height: 32px;
+    box-sizing: border-box;
+    transition: left 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+[data-theme="zzz"][data-sidebar="collapsed"] .hint-bar {
+    left: 0;
+}
+
+[data-theme="zzz"] .hint-bar::before {
+    content: '/// SYSTEM READY';
+    position: absolute;
+    right: 20px;
+    opacity: 0.5;
+    animation: zzzBlink 2s infinite;
+}
+
+/* Window Controls (Top Right) */
+[data-theme="zzz"] .window-controls {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 3000;
+
+    background: #000; /* Keep black background for contrast against light stage */
+    border: 1px solid #333;
+    border-top: none;
+    padding: 4px 10px;
+    border-radius: 0 0 0 10px;
+    display: flex;
+    gap: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2); /* Add shadow to separate from light bg */
+}
+
+[data-theme="zzz"] .win-btn {
+    color: #666;
+    transition: 0.2s;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: var(--font-ui);
+}
+
+[data-theme="zzz"] .win-btn:hover {
+    color: #fff;
+    text-shadow: 0 0 5px #fff;
+}
+
+[data-theme="zzz"] .win-btn.close:hover {
+    color: #FF3300;
+    text-shadow: 0 0 10px #FF3300;
+}
+
+/* Main Stage Background Override - LIGHT MODE REQUESTED */
+[data-theme="zzz"] .main-stage {
+    background-color: #e5e5e5 !important; /* Light Gray / Off-White Base */
+    background-image: 
+        /* Scanlines - Dark lines on light background */
+        linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0) 50%, rgba(0,0,0,0.05) 50%, rgba(0,0,0,0.05)),
+        /* Grid - Dark dots/lines */
+        linear-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.08) 1px, transparent 1px) !important;
+    background-size: 100% 4px, 40px 40px, 40px 40px !important;
+    box-shadow: inset 0 0 100px rgba(0,0,0,0.1) !important; /* Very subtle inner shadow */
+}
+
+/* AI Configuration Modal Fixes for ZZZ Light Mode */
+[data-theme="zzz"] .modal-box {
+    background-color: #f5f5f5 !important; /* 稍微提亮背景 */
+    border: 2px solid #333 !important;
+    box-shadow: 10px 10px 0 rgba(0,0,0,0.2) !important; /* Retro shadow */
+    color: #111 !important;
+}
+[data-theme="zzz"] .modal-header {
+    background: #e8e8e8 !important; /* 提亮 header */
+    border-bottom: 2px solid #333 !important;
+}
+[data-theme="zzz"] .modal-title,
+[data-theme="zzz"] .modal-close {
+    color: #111 !important;
+    font-weight: 800 !important;
+}
+[data-theme="zzz"] .setting-label {
+    color: #222 !important; /* 加深标签颜色 */
+    font-weight: 700 !important;
+}
+[data-theme="zzz"] .setting-desc {
+    color: #555 !important; /* 提高描述文字对比度 */
+}
+[data-theme="zzz"] .n-input,
+[data-theme="zzz"] select.n-input {
+    background: #fff !important;
+    border: 2px solid #333 !important;
+    color: #111 !important;
+    font-family: 'JetBrains Mono', monospace !important;
+}
+[data-theme="zzz"] .n-input::placeholder {
+    color: #666 !important;
+    opacity: 1 !important;
+}
+/* API 配置卡片内的灰色文字对比度修复 */
+[data-theme="zzz"] .modal-content [style*="opacity: 0.6"],
+[data-theme="zzz"] .modal-content [style*="opacity:0.6"] {
+    color: #333 !important;
+    opacity: 1 !important;
+}
+/* AI 设置页面标签文字强制高对比度 */
+[data-theme="zzz"] .modal-content div[style*="fontSize:'10px'"],
+[data-theme="zzz"] .modal-content div[style*="fontSize: '10px'"] {
+    color: #222 !important;
+    opacity: 1 !important;
+    font-weight: 600 !important;
+}
+/* 服务商下拉框文字 */
+[data-theme="zzz"] select.n-input option {
+    background: #fff !important;
+    color: #111 !important;
+}
+/* AI 配置标签高对比度 */
+[data-theme="zzz"] .ai-config-label {
+    color: #C7EC25 !important;
+    font-weight: 700 !important;
+    text-shadow: 0 0 1px rgba(0,0,0,0.5);
+}
+
+/* ZZZ 主题下 AI 配置卡片特殊处理 - 深色背景需要亮色文字 */
+[data-theme="zzz"] .modal-content [style*="var(--ef-bg-deep)"] {
+    --zzz-label-color: #C7EC25;
+}
+
+/* 强制 AI 配置卡片内的标签使用亮色 */
+[data-theme="zzz"] .ai-settings-card .ai-config-label {
+    color: #C7EC25 !important;
+}
+
+/* ZZZ 主题下深色卡片内的输入框保持白色背景 */
+[data-theme="zzz"] .ai-settings-card .n-input {
+    background: #fff !important;
+    color: #111 !important;
+    border: 2px solid #333 !important;
+}
+
+[data-theme="zzz"] .ai-settings-card select.n-input {
+    background: #fff !important;
+    color: #111 !important;
+}
+/* Tab 标签对比度 */
+[data-theme="zzz"] .tab-item {
+    color: #444 !important;
+}
+[data-theme="zzz"] .tab-item.active {
+    color: #2E7D32 !important; /* 深绿色，与草绿主题协调 */
+    border-bottom-color: #7CB342 !important;
+}
+[data-theme="zzz"] .tab-item:hover {
+    color: #222 !important;
+}
+
+/* Settings Modal Fixes for ZZZ */
+[data-theme="zzz"] .tag-pill {
+    background: #fff !important;
+    border: 1px solid #333 !important;
+    color: #000 !important;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+}
+[data-theme="zzz"] .modal-content {
+    overflow-x: hidden !important; /* Fix horizontal scrollbar */
+}
+[data-theme="zzz"] ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+[data-theme="zzz"] ::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.05);
+}
+[data-theme="zzz"] ::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 3px;
+}
+[data-theme="zzz"] ::-webkit-scrollbar-thumb:hover {
+    background: #000;
+}
+
+/* AI Brainstorm Terminal Fixes for ZZZ */
+[data-theme="zzz"] .ai-terminal-modal {
+    background: #e5e5e5 !important;
+    border: 2px solid #333 !important;
+    color: #111 !important;
+}
+[data-theme="zzz"] .ai-terminal-modal .modal-header {
+    background: #d5d5d5 !important;
+    border-bottom: 2px solid #333 !important;
+}
+[data-theme="zzz"] .chat-bubble.user {
+    background: #333 !important;
+    border: 1px solid #000 !important;
+    color: #fff !important;
+}
+[data-theme="zzz"] .chat-bubble.ai {
+    background: transparent !important;
+    color: #111 !important;
+}
+[data-theme="zzz"] .highlight-mark {
+    background-color: #C7EC25 !important; /* RGB(199, 236, 37) */
+    color: #000 !important;
+    font-weight: bold;
+}
+[data-theme="zzz"] .ai-input-area {
+    background: #d5d5d5 !important;
+    border-top: 2px solid #333 !important;
+}
+[data-theme="zzz"] .ai-terminal-modal textarea.n-input {
+    background: #fff !important;
+    border: 2px solid #333 !important;
+    color: #000 !important;
+}
+/* AI 终端模态框内所有下拉框和输入框 */
+[data-theme="zzz"] .ai-terminal-modal select.n-input,
+[data-theme="zzz"] .ai-terminal-modal select {
+    background: #fff !important;
+    border: 2px solid #333 !important;
+    color: #111 !important;
+}
+[data-theme="zzz"] .ai-terminal-modal select option {
+    background: #fff !important;
+    color: #111 !important;
+}
+/* AI 终端底部控制栏文字颜色 */
+[data-theme="zzz"] .ai-terminal-modal .ai-input-area,
+[data-theme="zzz"] .ai-terminal-modal .ai-input-area * {
+    color: #111;
+}
+[data-theme="zzz"] .ai-terminal-modal .ai-input-area span,
+[data-theme="zzz"] .ai-terminal-modal .ai-input-area div {
+    color: #111 !important;
+}
+/* TAGS 开关文字 */
+[data-theme="zzz"] .ai-terminal-modal [style*="fontSize: '11px'"],
+[data-theme="zzz"] .ai-terminal-modal [style*="fontSize:'11px'"] {
+    color: #111 !important;
+}
+[data-theme="zzz"] .ai-terminal-modal .btn {
+    color: #333 !important;
+    background: #e0e0e0 !important;
+    border: 1px solid #333 !important;
+}
+[data-theme="zzz"] .ai-terminal-modal .btn:hover {
+    background: #fff !important;
+}
+[data-theme="zzz"] .ai-terminal-modal .btn.primary {
+    background: #C7EC25 !important; /* RGB(199, 236, 37) */
+    color: #000 !important;
+    border: 1px solid #000 !important;
+}
+[data-theme="zzz"] .ai-terminal-modal .btn.primary:hover {
+    background: #d4f52a !important;
+}
+
+/* Global Background Override for ZZZ */
+body[data-theme="zzz"] {
+    background-color: #e5e5e5 !important;
+}
+
+/* Vignette Overlay (CRT Curve Shadow) - Much lighter for light mode */
+[data-theme="zzz"] .main-stage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, transparent 50%, rgba(0,0,0,0.05) 90%, rgba(0,0,0,0.2) 100%);
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* --- NODE RESET (Fix double border issue) --- */
+[data-theme="zzz"] .node {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* --- Internal Components for Nodes --- */
+
+/* Root Node Internals *
+.zzz-card-layout { display: flex; width: 100%; height: 100%; background: #000; position: relative; overflow: hidden; }
+.zzz-card-corner-deco { position: absolute; top: 0; right: 0; width: 60px; height: 60px; background: linear-gradient(135deg, transparent 50%, var(--ef-accent-primary) 50%); opacity: 0.8; z-index: 5; pointer-events: none; }
+.zzz-img-container { width: 45%; height: 100%; position: relative; border-right: 2px solid #333; background: #111; }
+.zzz-img-area { width: 100%; height: 100%; position: relative; cursor: pointer; overflow: hidden; }
+.zzz-img-area img { width: 100%; height: 100%; object-fit: contain; filter: grayscale(100%) contrast(1.2); transition: 0.3s; }
+.zzz-img-area:hover img { filter: grayscale(0%); }
+.zzz-img-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #151515; color: #444; font-family: var(--font-code); font-size: 10px; position: relative; }
+.zzz-stripes-bg { position: absolute; inset: 0; background: repeating-linear-gradient(45deg, #111, #111 10px, #151515 10px, #151515 20px); opacity: 0.5; }
+.zzz-img-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.8)); pointer-events: none; }
+.zzz-img-tag { position: absolute; bottom: 10px; left: 10px; background: #000; color: #fff; font-family: var(--font-code); font-size: 9px; padding: 2px 6px; border: 1px solid #333; }
+.zzz-content-area { flex: 1; padding: 25px; display: flex; flex-direction: column; background: #E8E8E8; position: relative; }
+.zzz-title-section { margin-bottom: 10px; }
+.zzz-label-tiny { font-family: var(--font-code); font-size: 10px; color: #666; font-weight: 700; letter-spacing: 1px; margin-bottom: 4px; }
+.zzz-title-input { width: 100%; background: transparent; border: none; outline: none; font-family: var(--font-ui); font-weight: 900; font-size: 36px; color: #000; text-transform: uppercase; line-height: 0.9; letter-spacing: -1px; }
+.zzz-separator { width: 100%; height: 4px; background: #000; margin: 15px 0; }
+.zzz-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.zzz-info-col { display: flex; flex-direction: column; gap: 2px; }
+.zzz-label-box { background: #000; color: #fff; font-family: var(--font-code); font-size: 9px; padding: 1px 4px; align-self: flex-start; }
+.zzz-val-text { font-family: var(--font-ui); font-weight: 800; font-size: 18px; color: #000; }
+.zzz-bottom-status { margin-top: auto; display: flex; align-items: center; gap: 8px; font-family: var(--font-code); font-size: 10px; color: #666; border-top: 1px solid #ccc; padding-top: 10px; }
+.status-light { width: 6px; height: 6px; background: #0f0; border-radius: 50%; }
+.status-light.blink { animation: zzzBlink 1s infinite; }
+
+/* Normal Node Internals (TV) */
+.zzz-tv-wrapper { width: 100%; height: 100%; display: flex; align-items: stretch; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.6)); }
+.zzz-tv-chassis { flex: 1; background: #181818; border: 3px solid #333; border-radius: 10px; padding: 6px; display: flex; flex-direction: column; position: relative; z-index: 2; }
+.zzz-screen-housing { flex: 1; background: #000; border: 2px solid #222; border-radius: 6px; position: relative; overflow: hidden; display: flex; }
+.zzz-crt-surface { flex: 1; position: relative; display: flex; flex-direction: column; justify-content: center; padding: 8px 12px; background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%); }
+.zzz-osd-tag { position: absolute; top: 4px; left: 6px; font-family: var(--font-code); font-size: 8px; color: var(--ef-accent-primary); opacity: 0.8; pointer-events: none; z-index: 10; text-shadow: 0 0 5px var(--ef-accent-primary); letter-spacing: 1px; }
+.zzz-crt-input { width: 100%; background: transparent; border: none; outline: none; resize: none; color: #fff; font-family: var(--font-code); font-size: 14px; font-weight: 700; z-index: 2; position: relative; text-shadow: 0 0 4px rgba(255, 255, 255, 0.4); line-height: 1.2; overflow: hidden; margin-top: 6px; }
+.zzz-scanlines { position: absolute; inset: 0; pointer-events: none; z-index: 5; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2)); background-size: 100% 3px; opacity: 0.3; }
+.zzz-glare { position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%); pointer-events: none; z-index: 6; }
+.zzz-control-panel { width: 28px; background: #222; border-left: 2px solid #111; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 4px 0; }
+.zzz-dial { width: 12px; height: 12px; border-radius: 50%; background: #080808; border: 1px solid #444; box-shadow: inset 0 1px 2px rgba(0,0,0,0.5); position: relative; }
+.zzz-dial::after { content:''; position: absolute; top: 2px; left: 50%; width: 1px; height: 4px; background: #666; transform: translateX(-50%); }
+.zzz-speaker-grill { display: flex; flex-direction: column; gap: 2px; margin-top: auto; margin-bottom: 5px; opacity: 0.5; }
+.zzz-speaker-grill span { width: 14px; height: 1px; background: #000; border-bottom: 1px solid #444; }
+.zzz-side-module { width: 24px; margin-left: -4px; margin-top: 10px; margin-bottom: 10px; background: var(--ef-accent-secondary); border-radius: 0 6px 6px 0; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #000; box-shadow: 4px 0 10px rgba(0,0,0,0.3); border: 2px solid #333; border-left: none; z-index: 1; transition: 0.2s; }
+.zzz-side-module:hover { transform: translateX(2px); filter: brightness(1.1); }
+
+[data-theme="zzz"] .cable-line { stroke: #000; stroke-width: 3px; }
+
+@keyframes zzzBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}

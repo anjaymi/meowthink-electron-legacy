@@ -1,0 +1,439 @@
+/* ==========================================================================
+   THEME: ARKNIGHTS (ENDFIELD / PRTS) - TACTICAL REMAKE
+   Design: Industrial, High Contrast, Dark Mode, Yellow Accents
+   ========================================================================== */
+
+/* --- GLOBAL VARS & BACKGROUND --- */
+[data-theme="arknights"] {
+    /* CORE PALETTE */
+    --ak-yellow: #FFDE00;
+    --ak-black: #121212;
+    --ak-dark: #1F1F1F;
+    --ak-grey: #333333;
+    --ak-light: #E0E0E0;
+    --ak-text-dim: #888888;
+    
+    /* COMPONENT MAPPING */
+    --ef-accent-primary: var(--ak-yellow);
+    --ef-accent-yellow: var(--ak-yellow);
+    --ef-bg-main: var(--ak-black);
+    --ef-bg-deep: #000000;
+    --ef-text-primary: #FFFFFF;
+    --ef-text-secondary: var(--ak-text-dim);
+    --ef-border-light: var(--ak-grey);
+    --ef-border-heavy: #555555;
+    --ef-shadow-modal: 0 0 40px rgba(0,0,0,0.9);
+}
+
+/* --- STAGE BACKGROUND (Blueprint / Map Mode) --- */
+[data-theme="arknights"] .stage {
+    background-color: #E0E0E0 !important; /* High contrast light map as requested */
+    background-image: 
+        linear-gradient(rgba(0,0,0,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.06) 1px, transparent 1px) !important;
+    background-size: 50px 50px !important;
+}
+
+/* --- SIDEBAR (Tactical Terminal) --- */
+[data-theme="arknights"] .sidebar { 
+    background: var(--ak-black); 
+    border-right: 1px solid var(--ak-grey); 
+    padding: 0;
+    /* Subtle noise texture */
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, #000 2px, #000 4px);
+    background-size: 100% 4px;
+}
+
+/* Sidebar Toggle Tab (The missing button) */
+[data-theme="arknights"] .sidebar-toggle-tab {
+    background: #000 !important;
+    border: 1px solid var(--ak-yellow) !important;
+    border-left: none !important;
+    color: var(--ak-yellow) !important;
+    border-radius: 0 2px 2px 0 !important; /* Sharp tactical corners */
+    width: 20px !important;
+    height: 40px !important;
+    top: 50% !important; /* Center vertically or wherever it is */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 4px 0 10px rgba(0,0,0,0.5) !important;
+    transition: all 0.2s !important;
+}
+[data-theme="arknights"] .sidebar-toggle-tab:hover {
+    background: var(--ak-yellow) !important;
+    color: #000 !important;
+    width: 24px !important;
+    box-shadow: 0 0 15px var(--ak-yellow) !important;
+}
+
+[data-theme="arknights"] .logo-area {  
+    background: #000; 
+    padding: 30px 20px 20px 20px; 
+    margin-bottom: 0; 
+    color: #fff; 
+    border-left: 4px solid var(--ak-yellow); 
+    border-bottom: 1px solid var(--ak-grey);
+    position: relative;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+}
+
+/* Decorative "RHODES ISLAND" text overlay */
+[data-theme="arknights"] .logo-area::after {
+    content: 'RHODES ISLAND';
+    position: absolute;
+    right: -10px; bottom: 0px;
+    font-size: 32px; font-weight: 900;
+    color: rgba(255,255,255,0.05);
+    pointer-events: none;
+    white-space: nowrap;
+    font-family: 'Oswald', sans-serif;
+}
+
+[data-theme="arknights"] .app-title { font-family: var(--font-ui); font-weight: 900; letter-spacing: 2px; font-style: italic; text-transform: uppercase; font-size: 24px; }
+[data-theme="arknights"] .app-sub { opacity: 0.8; color: var(--ak-yellow); font-family: var(--font-code); font-size: 10px; letter-spacing: 3px; margin-top: 5px; }
+[data-theme="arknights"] .app-sub.mode-trigger { display: inline-flex; }
+[data-theme="arknights"] .app-sub.mode-trigger:hover { background: rgba(255,215,0,0.1); }
+[data-theme="arknights"] .app-sub .mode-display { color: #00A8CC; }
+[data-theme="arknights"] #project-list { padding: 10px; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+
+/* --- SIDEBAR FOLDER (Rack Unit) --- */
+.ak-folder-unit { 
+    margin-bottom: 4px; 
+    position: relative; 
+    background: #1A1A1A;
+    border: 1px solid #333;
+    transition: all 0.2s;
+}
+.ak-folder-unit:hover {
+    border-color: #555;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+/* Header */
+.ak-folder-header { 
+    display: flex; align-items: stretch; 
+    padding: 0; 
+    height: 48px; 
+    cursor: pointer; 
+    position: relative; 
+    background: #222;
+    transition: all 0.2s;
+}
+.ak-folder-header:hover { background: #2A2A2A; }
+.ak-folder-header.open { background: #000; border-bottom: 1px solid var(--ak-yellow); }
+
+/* Status Bar (Left) */
+.ak-header-status-bar { width: 4px; background: #444; transition: 0.2s; }
+.ak-folder-header:hover .ak-header-status-bar { background: #666; }
+.ak-folder-header.open .ak-header-status-bar { background: var(--ak-yellow); }
+
+/* Content */
+.ak-header-content { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 12px; }
+
+.ak-header-top-row { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; }
+.ak-header-decor { opacity: 0.5; color: #888; }
+.ak-header-sub {
+    font-family: var(--font-code); font-size: 9px; font-weight: 700;
+    color: #666; letter-spacing: 1px;
+    background: #111; padding: 2px 4px; border-radius: 2px;
+}
+.ak-folder-header.open .ak-header-sub { color: var(--ak-yellow); background: rgba(255, 222, 0, 0.1); }
+
+.ak-header-title { 
+    font-family: var(--font-ui); font-weight: 800; font-size: 14px; 
+    text-transform: uppercase; letter-spacing: 0.5px; color: #CCC;
+}
+.ak-folder-header.open .ak-header-title { color: #FFF; }
+
+/* Actions */
+.ak-header-actions { display: flex; align-items: center; padding-right: 12px; gap: 8px; }
+.ak-count-badge { font-family: var(--font-code); font-size: 18px; font-weight: 900; color: #333; }
+.ak-folder-header.open .ak-count-badge { color: var(--ak-yellow); opacity: 0.5; }
+
+/* Tray (Items Area) */
+.ak-folder-tray { 
+    position: relative; 
+    background: #111; 
+    padding: 4px 0;
+    border-left: 1px solid #333;
+    margin-left: 4px; /* Indent slightly */
+}
+
+/* --- SIDEBAR ITEM (Data Line) --- */
+.ak-file-row { 
+    position: relative; 
+    height: 42px; 
+    display: flex; align-items: center; 
+    cursor: pointer; 
+    padding: 0 12px;
+    margin-bottom: 1px; 
+    background: transparent; 
+    transition: all 0.2s;
+    overflow: hidden;
+}
+
+/* Hover Effect */
+.ak-file-row:hover { background: #1F1F1F; }
+.ak-file-row.active { background: #2A2A2A; }
+
+/* Active Indicator (Left) */
+.ak-file-row.active::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--ak-yellow);
+    box-shadow: 0 0 8px var(--ak-yellow);
+}
+
+/* Diamond Decor */
+.ak-rhombus-container {
+    width: 24px; height: 100%; display: flex; align-items: center; justify-content: center;
+    margin-right: 8px;
+}
+.ak-rhombus { 
+    width: 6px; height: 6px; 
+    background: #333; border: 1px solid #555;
+    transform: rotate(45deg); transition: 0.3s; 
+}
+.ak-file-row:hover .ak-rhombus { border-color: #FFF; background: #555; transform: rotate(45deg) scale(1.2); }
+.ak-file-row.active .ak-rhombus { background: var(--ak-yellow); border-color: var(--ak-yellow); box-shadow: 0 0 5px var(--ak-yellow); }
+
+/* Text Info */
+.ak-info-col { flex: 1; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.ak-name { 
+    font-family: var(--font-code); font-weight: 700; font-size: 12px; 
+    color: #888; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; 
+    transition: 0.2s;
+}
+.ak-file-row:hover .ak-name { color: #FFF; }
+.ak-file-row.active .ak-name { color: #FFF; text-shadow: 0 0 5px rgba(255,255,255,0.2); }
+
+.ak-sub-meta { display: flex; align-items: center; gap: 6px; font-size: 8px; color: #444; margin-top: 2px; }
+.ak-file-row.active .ak-sub-meta { color: var(--ak-yellow); opacity: 0.7; }
+
+/* --- SIDEBAR CONTROLS (Bottom) --- */
+[data-theme="arknights"] .sidebar-controls { 
+    border-top: 1px solid #333; 
+    padding: 15px; 
+    background: #000; 
+}
+
+[data-theme="arknights"] .btn { 
+    border: 1px solid #333; 
+    background: #111; 
+    color: #888; 
+    border-radius: 0; 
+    font-family: var(--font-code); 
+    font-weight: 800; font-size: 11px; letter-spacing: 0.5px;
+    padding: 10px 12px; 
+    transition: all 0.15s;
+    text-transform: uppercase;
+    display: flex; align-items: center; justify-content: center;
+}
+[data-theme="arknights"] .btn:hover { 
+    background: var(--ak-yellow); 
+    color: #000; 
+    border-color: var(--ak-yellow);
+    box-shadow: 0 0 15px rgba(255, 222, 0, 0.2);
+}
+[data-theme="arknights"] .btn:active { transform: scale(0.98); }
+
+/* Primary Action Button */
+[data-theme="arknights"] .btn.primary { 
+    background: var(--ak-yellow); 
+    color: #000; 
+    border: 1px solid var(--ak-yellow); 
+}
+[data-theme="arknights"] .btn.primary:hover { 
+    background: #FFF; border-color: #FFF; 
+}
+
+/* --- MODALS & PANELS --- */
+[data-theme="arknights"] .modal-box {
+    background-color: rgba(18, 18, 18, 0.95) !important;
+    border: 1px solid var(--ak-yellow) !important;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8) !important;
+    color: #FFF !important;
+    border-radius: 0 !important;
+}
+[data-theme="arknights"] .modal-header {
+    background: rgba(255, 222, 0, 0.05) !important;
+    border-bottom: 1px solid #333 !important;
+}
+[data-theme="arknights"] .modal-title { color: var(--ak-yellow) !important; font-family: var(--font-ui); letter-spacing: 1px; }
+[data-theme="arknights"] .modal-close { color: #888 !important; }
+[data-theme="arknights"] .modal-close:hover { color: var(--ak-yellow) !important; }
+
+/* Input Fields */
+[data-theme="arknights"] input, 
+[data-theme="arknights"] textarea, 
+[data-theme="arknights"] select {
+    background: #000 !important;
+    border: 1px solid #333 !important;
+    color: #FFF !important;
+    font-family: var(--font-code) !important;
+    border-radius: 0 !important;
+}
+[data-theme="arknights"] input::placeholder,
+[data-theme="arknights"] textarea::placeholder {
+    color: #555 !important;
+}
+[data-theme="arknights"] input:focus, 
+[data-theme="arknights"] textarea:focus, 
+[data-theme="arknights"] select:focus {
+    border-color: var(--ak-yellow) !important;
+    box-shadow: 0 0 8px rgba(255, 222, 0, 0.2) !important;
+}
+
+/* Tags */
+[data-theme="arknights"] .tag-pill {
+    background: #222 !important; border: 1px solid #444 !important; color: #E0E0E0 !important;
+}
+[data-theme="arknights"] .tag-pill:hover {
+    border-color: var(--ak-yellow) !important; color: #FFF !important;
+    background: #333 !important;
+}
+
+/* --- BRAINSTORM TERMINAL --- */
+[data-theme="arknights"] .chat-bubble.ai {
+    background: #1F1F1F !important;
+    border-left: 2px solid var(--ak-yellow) !important;
+    color: #E0E0E0 !important;
+    font-family: var(--font-code);
+}
+[data-theme="arknights"] .chat-bubble.user {
+    background: rgba(255, 222, 0, 0.1) !important;
+    border: 1px solid var(--ak-yellow) !important;
+    color: var(--ak-yellow) !important;
+}
+[data-theme="arknights"] .ai-input-area {
+    background: #111 !important;
+    border-top: 1px solid var(--ak-yellow) !important;
+    padding: 15px !important;
+}
+/* AI 终端内所有文字颜色 */
+[data-theme="arknights"] .ai-terminal-modal,
+[data-theme="arknights"] .ai-terminal-modal * {
+    color: #E0E0E0;
+}
+[data-theme="arknights"] .ai-terminal-modal .ai-input-area span,
+[data-theme="arknights"] .ai-terminal-modal .ai-input-area div {
+    color: #E0E0E0 !important;
+}
+[data-theme="arknights"] .ai-terminal-modal textarea.n-input {
+    background: #222 !important;
+    border: 1px solid #444 !important;
+    color: #FFF !important;
+}
+/* AI 终端内下拉框 */
+[data-theme="arknights"] .ai-terminal-modal select.n-input,
+[data-theme="arknights"] .ai-terminal-modal select {
+    background: #222 !important;
+    border: 1px solid #444 !important;
+    color: #FFF !important;
+}
+[data-theme="arknights"] .ai-terminal-modal select option {
+    background: #222 !important;
+    color: #FFF !important;
+}
+[data-theme="arknights"] .ai-terminal-modal .btn {
+    color: #888 !important;
+    background: #222 !important;
+    border: 1px solid #444 !important;
+}
+[data-theme="arknights"] .ai-terminal-modal .btn:hover {
+    background: #333 !important;
+    color: #FFF !important;
+}
+[data-theme="arknights"] .ai-terminal-modal .btn.primary {
+    background: var(--ak-yellow) !important;
+    color: #000 !important;
+    font-weight: 900 !important;
+    border: 1px solid var(--ak-yellow) !important;
+}
+[data-theme="arknights"] .ai-terminal-modal .btn.primary:hover {
+    background: #FFF !important;
+}
+
+/* --- WINDOW CONTROLS --- */
+[data-theme="arknights"] .window-controls {
+    background: #000; border-left: 1px solid var(--ak-yellow);
+    padding: 6px 12px;
+}
+[data-theme="arknights"] .win-btn { color: #666; }
+[data-theme="arknights"] .win-btn:hover { color: #FFF; }
+[data-theme="arknights"] .win-btn.close:hover { color: #FF0000; }
+
+/* --- STAGE NODES (Tactical Cards) --- */
+
+/* 1. ROOT NODE */
+[data-theme="arknights"] .node.root { 
+    width: 660px; height: 400px; 
+    background: transparent; border: none; box-shadow: none; 
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.4));
+}
+.ak-root-card { 
+    display: flex; flex-direction: column; width: 100%; height: 100%; 
+    background: #FFF; 
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+}
+.ak-top-bar { 
+    height: 32px; background: #111; display: flex; align-items: center; padding: 0 15px; color: #FFF; justify-content: space-between;
+}
+.ak-card-body { flex: 1; display: flex; background: #F8F8F8; }
+.ak-avatar-section { width: 300px; background: #E0E0E0; border-right: 4px solid var(--ak-yellow); position: relative; }
+.ak-data-section { flex: 1; padding: 30px; display: flex; flex-direction: column; }
+.ak-name-input { 
+    font-family: 'Oswald', sans-serif; font-size: 48px; font-weight: 900; color: #000; 
+    background: transparent; border: none; outline: none; text-transform: uppercase;
+    border-bottom: 3px solid #000; width: 100%;
+}
+
+/* 2. FOLDER NODE (Compass) */
+[data-theme="arknights"] .node.folder { 
+    width: 260px !important; height: 60px !important; 
+    background: transparent; border: none; box-shadow: none; overflow: visible;
+}
+.ak-projector .nas-base-unit {
+    width: 100%; height: 100%; background: #111; border: 1px solid #444;
+    display: flex; align-items: center; padding: 0 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    border-left: 4px solid var(--ak-yellow);
+}
+.ak-compass-assembly { width: 30px; height: 30px; margin-right: 15px; position: relative; }
+.ak-ring-outer { border: 1px dashed #666; width: 100%; height: 100%; border-radius: 50%; animation: spinSlow 10s linear infinite; }
+.ak-projector .nas-lcd-input { color: #FFF; font-family: var(--font-ui); font-weight: 700; font-size: 16px; text-transform: uppercase; }
+
+/* 3. NORMAL NODE (Tag) */
+[data-theme="arknights"] .node.normal { 
+    width: 160px !important; height: 50px !important; 
+    background: transparent; border: none; box-shadow: none; overflow: visible; 
+}
+.ak-node-shell {
+    width: 100%; height: 100%; background: #222; color: #FFF;
+    display: flex; flex-direction: column; justify-content: center; padding: 0 15px;
+    border-left: 3px solid #555; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: transform 0.2s;
+}
+.ak-node-shell:hover { transform: translateY(-2px); border-left-color: var(--ak-yellow); background: #2A2A2A; }
+.ak-tag-label { font-size: 9px; color: #888; font-weight: 800; text-transform: uppercase; }
+.ak-tag-input { font-size: 14px; font-weight: 700; color: #FFF; background: transparent; border: none; outline: none; }
+
+/* --- CABLES --- */
+[data-theme="arknights"] .cable-line { stroke: #999; stroke-width: 1.5px; }
+[data-theme="arknights"] .cable-flow-active { stroke: var(--ak-yellow); stroke-width: 3px; filter: drop-shadow(0 0 5px var(--ak-yellow)); }
+
+/* --- MAP TOOLBAR (Top Center) --- */
+[data-theme="arknights"] .map-toolbar {
+    background: #111; border: 1px solid #333; padding: 5px;
+    border-top: 2px solid var(--ak-yellow);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+[data-theme="arknights"] .map-tool { color: #666; border-radius: 0; }
+[data-theme="arknights"] .map-tool:hover { color: #FFF; background: #333; }
+[data-theme="arknights"] .map-tool.active { background: var(--ak-yellow); color: #000; }
+
+/* --- HINT BAR (Bottom) --- */
+[data-theme="arknights"] .hint-bar {
+    background: #000 !important; border-top: 1px solid var(--ak-yellow); color: #FFF !important;
+    font-family: var(--font-code); font-size: 10px; letter-spacing: 2px;
+}

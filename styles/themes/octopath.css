@@ -1,0 +1,840 @@
+
+/* ==========================================================================
+   THEME: OCTOPATH TRAVELER (HD-2D)
+   Aesthetic: Medieval Fantasy, Parchment, Pixel Art Mixed with High-Res Effects
+   Colors: Dark Brown, Gold, Sepia, Vignette
+   ========================================================================== */
+
+[data-theme="octopath"] {
+    /* --- COLORS (HD-2D Parchment Style - Desaturated) --- */
+    --ef-bg-deep: #1e1b18;       /* Deep Charcoal Brown (Sidebar Bg) */
+    --ef-bg-panel: rgba(30, 27, 24, 0.85); /* Dark Panel Overlay */
+    --ef-bg-main: #3a322b;       /* Dark Leather / Stone */
+    
+    --ef-text-primary: #dcd6ce;  /* Desaturated Bone White */
+    --ef-text-secondary: #a89f91;/* Stone Grey */
+    --ef-text-muted: #6b635b;    /* Deep Stone */
+    
+    --ef-accent-primary: #8a2be2; /* (Unused fallback) */
+    --ef-accent-secondary: #4a443e; /* Panel Borders */
+    --ef-accent-highlight: #c5a059; /* Desaturated Antique Bronze/Gold */
+    --ef-accent-warn: #8b3a3a;    /* Muted Red */
+    
+    /* --- GEOMETRY --- */
+    --geo-radius-lg: 3px;
+    --geo-radius-md: 2px;
+    --geo-radius-sm: 1px;
+    --geo-border-width: 1px;
+    --geo-border-style: solid;
+    
+    --ef-border-heavy: #000000; /* Deep Black Borders */
+    --ef-border-light: #5c554f; /* Stone Border */
+    
+    /* --- SHADOWS & EFFECTS --- */
+    --mat-shadow-elevated: 0 10px 25px rgba(0, 0, 0, 0.6), 0 0 0 1px #4a443e;
+    --mat-shadow-panel: 0 4px 12px rgba(0, 0, 0, 0.4);
+    
+    --mat-backdrop: sepia(0.2) contrast(1.1) brightness(0.8);
+    --decor-screw-opacity: 0;
+    
+    /* FONTS */
+    --font-ui: 'Cinzel', serif;
+    --font-code: 'JetBrains Mono', monospace;
+}
+
+/* --- BACKGROUND (Updated: Bright Parchment with Vignette) --- */
+/* 1. Make the main stage transparent so the background layer shows through */
+[data-theme="octopath"] .stage {
+    background: transparent !important;
+}
+
+/* 2. Style the background layer */
+[data-theme="octopath"] .bg-layer {
+    position: fixed;
+    top: 0; 
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    
+    /* Warmer, brighter parchment base (Cream/Beige) */
+    background-color: #e3d8c4; 
+    background-image: 
+        /* Vignette: Transparent center -> Dark edges (Stronger contrast) */
+        radial-gradient(circle at 50% 50%, transparent 10%, rgba(44, 36, 27, 0.4) 50%, rgba(15, 12, 10, 0.95) 100%),
+        /* Paper Texture (Noise) - High contrast noise for texture */
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.5'/%3E%3C/svg%3E"),
+        /* Subtle Stains / Age Spots */
+        radial-gradient(circle at 20% 30%, rgba(139, 115, 85, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(139, 115, 85, 0.15) 0%, transparent 40%);
+    /* Blend modes: Vignette (Multiply), Noise (Overlay), Stains (Normal) */
+    background-blend-mode: multiply, overlay, normal, normal;
+    background-size: cover, 120px 120px, cover, cover;
+}
+
+/* --- FORCE OVERRIDE: Remove Default Node Styles --- */
+/* We target all node states and types to ensure the default white border/shadow is gone */
+[data-theme="octopath"] .node,
+[data-theme="octopath"] .node.root,
+[data-theme="octopath"] .node.folder,
+[data-theme="octopath"] .node.normal,
+[data-theme="octopath"] .node.image-node,
+[data-theme="octopath"] .node.selected,
+[data-theme="octopath"] .node:hover,
+[data-theme="octopath"] .node:active {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    outline: none !important;
+}
+
+/* Particles / Dust Motes */
+[data-theme="octopath"] .bg-deco::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+        radial-gradient(#8b7355 1px, transparent 1px);
+    background-size: 400px 400px;
+    background-position: 0 0;
+    opacity: 0.15;
+    animation: octoDust 180s linear infinite;
+}
+
+@keyframes octoDust {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-400px); }
+}
+
+/* --- SIDEBAR --- */
+[data-theme="octopath"] .sidebar {
+    background: rgba(21, 18, 16, 0.75); /* Semi-transparent Dark Stone */
+    backdrop-filter: blur(12px); /* Frosted Glass Effect */
+    border-right: 2px solid #3a322b;
+    box-shadow: 10px 0 30px rgba(0,0,0,0.7);
+}
+[data-theme="octopath"] .app-sub.mode-trigger:hover { background: rgba(212, 175, 55, 0.15); }
+[data-theme="octopath"] .app-sub .mode-display { color: #d4af37; }
+
+/* --- SIDEBAR ITEMS (Octopath Unique) --- */
+
+/* 1. Storage Array -> "The Chronicle Tome" (Book Spine) */
+[data-theme="octopath"] .octo-book-spine {
+    background: #3e2b26; /* Dark Leather */
+    background-image: 
+        /* Leather Texture */
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.1'/%3E%3C/svg%3E"),
+        /* Spine Ribs (Gold/Shadow lines) */
+        linear-gradient(to bottom, 
+            rgba(0,0,0,0.5) 0px, transparent 2px,
+            rgba(197, 160, 89, 0.2) 2px, transparent 4px
+        );
+    background-size: 100px 100px, 100% 100%;
+    
+    border: 1px solid #5c4033;
+    border-left: 4px solid #c5a059; /* Gold Spine Binding */
+    border-right: 1px solid #1a1816;
+    
+    margin: 8px 12px;
+    padding: 12px 14px;
+    border-radius: 2px 4px 4px 2px;
+    
+    box-shadow: 
+        inset 2px 0 5px rgba(0,0,0,0.5), /* Depth */
+        0 4px 8px rgba(0,0,0,0.4); /* Lift */
+        
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+[data-theme="octopath"] .octo-book-spine:hover {
+    background-color: #4a342e;
+    transform: translateX(2px);
+    box-shadow: 0 4px 12px rgba(197, 160, 89, 0.15);
+}
+
+[data-theme="octopath"] .octo-book-spine.open {
+    border-left-color: #ffde7d; /* Brighter Gold */
+    background: linear-gradient(90deg, #4a342e, #3e2b26);
+    box-shadow: 
+        inset 0 0 15px rgba(197, 160, 89, 0.1),
+        0 4px 12px rgba(0,0,0,0.5);
+}
+
+/* Tome Title */
+[data-theme="octopath"] .octo-book-spine span {
+    font-family: 'Cinzel', serif;
+    color: #e0d0b0;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+
+/* 2. Character Layer -> "Quest Bookmark" (Ribbon/Card) */
+[data-theme="octopath"] .octo-journal-entry {
+    margin: 4px 12px 4px 24px; /* Indented */
+    padding: 8px 12px;
+    
+    /* Parchment Paper Texture */
+    background: #e3d8c4;
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.15'/%3E%3C/svg%3E");
+    
+    border: 1px solid #c5a059;
+    border-left: none; /* Ribbon look */
+    border-radius: 0 2px 2px 0;
+    
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    
+    position: relative;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 10px 50%); /* Ribbon Tail Cutout on Left */
+    padding-left: 20px; /* Compensate for cutout */
+    
+    transition: all 0.2s ease;
+}
+
+/* Ribbon Stripe Decoration */
+[data-theme="octopath"] .octo-journal-entry::before {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0; left: 0;
+    width: 4px;
+    background: #8b3a3a; /* Red Ribbon Stripe */
+    opacity: 0.8;
+}
+
+[data-theme="octopath"] .octo-journal-entry:hover {
+    transform: translateX(4px);
+    background: #f0e6d2; /* Brighter Parchment */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+[data-theme="octopath"] .octo-journal-entry.active {
+    background: #fffdf5; /* Active Parchment */
+    border-color: #d4af37;
+    margin-left: 30px; /* Pull out further */
+}
+
+/* Active Indicator (Wax Seal style) */
+[data-theme="octopath"] .octo-journal-entry.active::after {
+    content: '';
+    position: absolute;
+    right: 8px;
+    top: 50%; transform: translateY(-50%);
+    width: 6px; height: 6px;
+    background: #8b3a3a;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px rgba(139, 58, 58, 0.3);
+}
+
+/* Text Styling */
+[data-theme="octopath"] .octo-journal-entry span {
+    color: #3e2b26 !important; /* Dark Ink Text */
+    font-family: 'Cinzel', serif;
+    font-weight: 700 !important;
+    text-shadow: none !important;
+}
+
+/* Icon Box inside Journal Entry */
+[data-theme="octopath"] .octo-icon-box {
+    width: 24px; height: 24px;
+    background: #3e2b26; /* Dark Ink Background */
+    border: 1px solid #c5a059;
+    transform: rotate(45deg) scale(0.8);
+    box-shadow: none;
+    margin-right: 10px;
+}
+[data-theme="octopath"] .octo-icon-box div {
+    background: #e3d8c4 !important; /* Light Dot */
+}
+
+/* --- HIDE OLD STYLES --- */
+/* (This replaces the previous .octo-book-spine and .octo-journal-entry blocks) */
+
+/* --- NODE STYLES (Cards) --- */
+
+/* Root Node (Character Status Card) */
+.octo-root-card {
+    width: 100%; height: 100%;
+    display: flex; justify-content: center; align-items: center;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.6)); /* Shadow on the whole shape */
+}
+
+.octo-card-frame {
+    width: 100%; height: 100%;
+    /* Dark Menu Background */
+    background-color: #1a1816;
+    background-image: 
+        linear-gradient(to bottom, rgba(255,255,255,0.03), rgba(0,0,0,0.2)),
+        url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+    
+    /* Double Border - Bronze/Gold */
+    border: 2px solid #4a443e;
+    outline: 1px solid #1a1816; /* Gap */
+    box-shadow: 
+        0 0 0 4px #4a443e, /* Outer Border */
+        inset 0 0 40px rgba(0,0,0,0.8); /* Inner Vignette */
+    
+    display: flex; flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    color: #dcd6ce;
+    border-radius: 2px; /* Slight rounding */
+}
+
+/* Vignette Overlay for Root */
+.octo-card-frame::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle at center, transparent 30%, rgba(0, 0, 0, 0.5) 100%);
+    pointer-events: none; z-index: 1;
+}
+
+.octo-card-header {
+    height: 42px;
+    border-bottom: 3px double #4a443e;
+    display: flex; align-items: center; padding: 0 16px;
+    background: linear-gradient(to right, #0f0d0c, #2b2622, #0f0d0c);
+    position: relative; z-index: 2;
+    margin: 6px 6px 0 6px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+/* Ornate Header Decor */
+.octo-card-header::before, .octo-card-header::after {
+    content: ''; position: absolute; top: 50%; width: 4px; height: 4px; 
+    background: #c5a059; transform: rotate(45deg) translateY(-50%);
+}
+.octo-card-header::before { left: 6px; }
+.octo-card-header::after { right: 6px; }
+
+.octo-header-icon {
+    width: 24px; height: 24px;
+    border: 1px solid #c5a059; transform: rotate(45deg);
+    display: flex; align-items: center; justify-content: center;
+    margin-right: 18px; background: #1a1816;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    color: #c5a059;
+}
+
+/* --- SIDEBAR CONTROLS --- */
+[data-theme="octopath"] .sidebar-controls {
+    padding: 10px;
+    border-top: 1px solid #3a322b;
+    background: rgba(15, 13, 12, 0.6);
+    margin-top: auto;
+}
+
+[data-theme="octopath"] .control-grid {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+[data-theme="octopath"] .btn {
+    flex: 1;
+    background: linear-gradient(to bottom, #2b2622, #1e1b18);
+    color: #a89f91;
+    border: 1px solid #3a322b;
+    padding: 6px;
+    cursor: pointer;
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 2px 4px rgba(0,0,0,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+[data-theme="octopath"] .btn:hover {
+    background: linear-gradient(to bottom, #3a322b, #2b2622);
+    color: #c5a059;
+    border-color: #5c554f;
+    box-shadow: 0 0 10px rgba(197, 160, 89, 0.1);
+}
+.octo-header-icon svg { transform: rotate(-45deg); color: #c5a059; }
+
+.octo-header-title {
+    flex: 1;
+    background: transparent; border: none; outline: none;
+    font-family: 'Cinzel', serif; font-weight: 700; font-size: 16px;
+    color: #dcd6ce; text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    letter-spacing: 1px;
+}
+
+.octo-header-job {
+    font-family: 'Cinzel', serif; font-size: 9px; color: #888;
+    display: flex; flex-direction: column; align-items: flex-end;
+    line-height: 1.1;
+}
+.octo-header-job strong { color: #c5a059; font-size: 10px; }
+
+.octo-card-body {
+    flex: 1; display: flex; padding: 12px; gap: 12px;
+    position: relative; z-index: 2;
+    margin: 0 5px 5px 5px;
+}
+
+.octo-portrait-frame {
+    width: 240px; height: 100%;
+    background: #151210;
+    border: 1px solid #3a322b;
+    position: relative;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+    flex-shrink: 0; /* Prevent shrinking */
+}
+
+.octo-portrait-img {
+    width: 100%; height: 100%; object-fit: contain;
+    filter: sepia(0.3) contrast(1.1) brightness(0.9) desaturate(0.2);
+    mix-blend-mode: normal;
+    opacity: 0.9;
+}
+
+.octo-portrait-placeholder {
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    background: #0f0d0c;
+    color: #3a322b;
+}
+
+/* Corner Decorations */
+.octo-frame-deco {
+    position: absolute; width: 8px; height: 8px;
+    border: 1px solid #5c554f;
+    pointer-events: none;
+    opacity: 0.5;
+}
+.octo-frame-deco.tl { top: 2px; left: 2px; border-right: none; border-bottom: none; }
+.octo-frame-deco.tr { top: 2px; right: 2px; border-left: none; border-bottom: none; }
+.octo-frame-deco.bl { bottom: 2px; left: 2px; border-right: none; border-top: none; }
+.octo-frame-deco.br { bottom: 2px; right: 2px; border-left: none; border-top: none; }
+
+.octo-stats-panel {
+    flex: 1; display: flex; flex-direction: column;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.octo-stat-header {
+    font-family: 'Cinzel', serif; font-size: 11px; color: #8b7355;
+    border-bottom: 1px solid #3a322b; padding-bottom: 4px; margin-bottom: 8px;
+    text-transform: uppercase; letter-spacing: 1px; font-weight: 700;
+}
+
+.octo-skills-list {
+    flex: 1; display: flex; flex-direction: column; gap: 2px; overflow: hidden;
+}
+
+.octo-skill-row {
+    display: flex; align-items: center; font-family: 'Cinzel', serif;
+    padding: 4px 6px; border-radius: 2px;
+    border-bottom: 1px solid rgba(255,255,255,0.02);
+    background: rgba(0,0,0,0.2);
+}
+.octo-skill-row:hover { background: rgba(197, 160, 89, 0.1); }
+
+.skill-icon {
+    width: 5px; height: 5px; transform: rotate(45deg);
+    background: #5c554f; margin-right: 8px;
+    box-shadow: none;
+}
+
+.skill-name {
+    flex: 1; font-size: 11px; color: #dcd6ce;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-weight: 500;
+}
+
+.skill-cost {
+    font-size: 9px; color: #888; font-family: 'var(--font-code)';
+}
+
+.octo-next-page {
+    text-align: center; font-size: 9px; color: #666; cursor: pointer;
+    margin-top: auto; padding-top: 4px; opacity: 0.7;
+}
+.octo-next-page:hover { opacity: 1; color: #c5a059; }
+
+.octo-empty-state {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    font-size: 10px; color: #4a443e; font-style: italic;
+}
+
+/* Normal Node (Item / Skill Box) */
+.octo-item-card {
+    width: 100%; height: 100%;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,0.4));
+}
+
+.octo-item-bg {
+    position: absolute; inset: 0;
+    /* Rich Dark Leather/Wood Background */
+    background-color: #241f1b;
+    background-image: 
+        linear-gradient(to bottom, rgba(50, 45, 40, 0.9), rgba(20, 18, 16, 0.95)),
+        url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+    
+    /* Double Border - Ornate Frame */
+    border: 2px solid #5c4e3e;
+    outline: 1px solid #1a1816;
+    outline-offset: -4px;
+    box-shadow: 
+        inset 0 0 30px rgba(0,0,0,0.8), /* Inner Shadow */
+        0 0 0 1px #1a1816; /* Outer Hairline */
+        
+    border-radius: 2px;
+}
+
+/* Ornate Corners for Item Cards */
+.octo-item-bg::after {
+    content: '';
+    position: absolute; inset: 4px;
+    border: 1px solid rgba(197, 160, 89, 0.15); /* Subtle Gold Line */
+    pointer-events: none;
+}
+
+.octo-item-content {
+    position: relative; z-index: 2;
+    padding: 8px 10px 28px 10px; /* Compact padding */
+    height: auto; /* Allow growth */
+    min-height: 100%;
+    display: flex; flex-direction: column;
+}
+
+.octo-item-header {
+    display: flex; align-items: center; gap: 6px; margin-bottom: 4px;
+    border-bottom: 1px solid rgba(197, 160, 89, 0.2); /* Gold Separator */
+    padding-bottom: 4px;
+}
+
+.octo-item-icon {
+    width: 18px; height: 18px; /* Smaller icon */
+    display: flex; align-items: center; justify-content: center;
+    color: #c5a059; /* Gold Icon */
+    background: rgba(0,0,0,0.3);
+    border: 1px solid #4a443e;
+    transform: rotate(45deg);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    margin: 2px; /* Adjust for rotation spacing */
+}
+.octo-item-icon svg { transform: rotate(-45deg); width: 10px; height: 10px; }
+
+.octo-item-name {
+    font-family: 'Cinzel', serif; font-size: 10px; font-weight: 700;
+    color: #c5a059; /* Gold Title */
+    flex: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-left: 6px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+
+.octo-bp-indicator {
+    display: flex; gap: 3px;
+}
+.bp-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #1a1816; border: 1px solid #5c554f;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.8);
+}
+/* Fake BP active state */
+.octo-item-card:hover .bp-dot:first-child { 
+    background: #c5a059; 
+    box-shadow: 0 0 6px #c5a059, inset 0 1px 1px rgba(255,255,255,0.5); 
+    border-color: #e3d8c4; 
+}
+
+.octo-item-divider {
+    display: none; /* Removed in favor of header border */
+}
+
+.octo-item-input {
+    width: 100%; /* Full width */
+    background: transparent; border: none; outline: none;
+    color: #dcd6ce; /* Bone White Text */
+    font-family: 'Cinzel', serif; /* Consistent Font */
+    font-size: 12px; /* Smaller font for more text */
+    line-height: 1.35; /* Tighter line height */
+    resize: none !important;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+    margin-top: 2px;
+    /* Hide scrollbar */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    overflow: hidden;
+}
+.octo-item-input::-webkit-scrollbar { display: none; }
+.octo-item-input::-webkit-resizer { display: none; }
+
+.octo-item-input::placeholder { color: #5c554f; font-style: italic; }
+
+.octo-item-ai {
+    position: absolute; bottom: 6px; left: 6px; right: auto;
+    opacity: 0.7; cursor: pointer; transition: all 0.2s;
+    color: #c5a059;
+    background: #1a1816;
+    width: 24px; height: 24px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid #4a443e;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    z-index: 100; /* Ensure on top of everything */
+}
+.octo-item-ai svg { transform: none; width: 12px; height: 12px; }
+.octo-item-ai:hover { opacity: 1; background: #2b2622; border-color: #c5a059; box-shadow: 0 0 8px rgba(197, 160, 89, 0.3); transform: scale(1.1); }
+
+/* Type Colors for Octopath (Subtle Tints) */
+.octo-item-card.type-WEAPON .octo-item-bg { border-color: #5c3a3a; }
+.octo-item-card.type-WEAPON .octo-item-icon { color: #c95d5d; }
+
+.octo-item-card.type-TRAIT .octo-item-bg { border-color: #5c4e3e; }
+
+.octo-item-card.type-FACTION .octo-item-bg { border-color: #3a4a5c; }
+.octo-item-card.type-FACTION .octo-item-icon { color: #6d8bad; }
+
+/* Selected State (Boost Mode) */
+.node.octopath-selected .octo-card-frame,
+.node.octopath-selected .octo-item-bg {
+    border-color: #c5a059;
+    box-shadow: 
+        0 0 0 1px #c5a059, 
+        0 0 20px rgba(197, 160, 89, 0.2);
+    animation: none; /* Removed heavy pulse */
+}
+
+/* --- OCTOPATH CHEST NODE (NAS) --- */
+.octo-chest-node {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    position: relative;
+}
+
+/* 1. LID (Top Decorative Part) */
+.octo-chest-lid {
+    height: 12px;
+    background: #4a342e; /* Dark Wood */
+    border: 1px solid #2b201d;
+    border-radius: 4px 4px 0 0;
+    position: relative;
+    box-shadow: inset 0 2px 4px rgba(255,255,255,0.05);
+    margin: 0 4px; /* Slightly narrower than body */
+    z-index: 1;
+}
+
+.octo-lid-deco {
+    position: absolute; top: 0; left: 10%; right: 10%; bottom: 0;
+    border-left: 2px solid #3a2824;
+    border-right: 2px solid #3a2824;
+}
+
+.octo-lid-lock {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 12px; height: 6px;
+    background: #c5a059; /* Gold Lock */
+    border: 1px solid #8b7355;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+/* 2. BODY (Main Container) */
+.octo-chest-body {
+    flex: 1;
+    background: #3e2b26; /* Wood Body */
+    border: 2px solid #5c4033; /* Frame */
+    border-top: none;
+    position: relative;
+    display: flex; flex-direction: column;
+    padding: 8px;
+    box-shadow: 
+        inset 0 0 20px rgba(0,0,0,0.6),
+        0 10px 20px rgba(0,0,0,0.5);
+    
+    background-image: 
+        repeating-linear-gradient(90deg, 
+            transparent 0, transparent 20px, 
+            rgba(0,0,0,0.2) 20px, rgba(0,0,0,0.2) 21px
+        );
+}
+
+/* Gold Corners */
+.octo-chest-body::before, .octo-chest-body::after {
+    content: ''; position: absolute; bottom: 0; width: 8px; height: 8px;
+    border-bottom: 2px solid #c5a059;
+}
+.octo-chest-body::before { left: 0; border-left: 2px solid #c5a059; }
+.octo-chest-body::after { right: 0; border-right: 2px solid #c5a059; }
+
+/* 3. CONTENT (Holo/Image) */
+.octo-chest-content {
+    flex: 1;
+    background: #1a1816;
+    border: 1px solid #2b201d;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+    margin-bottom: 8px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+}
+
+.octo-chest-placeholder {
+    opacity: 0.3;
+}
+
+.octo-holo-wrapper {
+    width: 100%; height: 100%; position: relative;
+}
+.octo-holo-img {
+    width: 100%; height: 100%; object-fit: contain;
+    filter: sepia(0.5) brightness(0.9);
+}
+.octo-holo-glimmer {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent 40%, rgba(197, 160, 89, 0.1) 50%, transparent 60%);
+    pointer-events: none;
+}
+
+/* 4. PLATE (Label) */
+.octo-chest-plate {
+    background: #1a1816;
+    border: 1px solid #c5a059;
+    padding: 4px 6px;
+    position: relative;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.octo-plate-screw {
+    position: absolute; top: 50%; width: 4px; height: 4px;
+    background: #8b7355; border-radius: 50%;
+    transform: translateY(-50%);
+    box-shadow: inset 0 1px 1px rgba(0,0,0,0.8);
+}
+.octo-plate-screw.l { left: 3px; }
+.octo-plate-screw.r { right: 3px; }
+
+.octo-plate-label {
+    font-family: 'Cinzel', serif; font-size: 8px; color: #8b7355;
+    text-align: center; margin-bottom: 2px; letter-spacing: 1px;
+}
+
+.octo-chest-input {
+    width: 100%; background: transparent; border: none; outline: none;
+    text-align: center;
+    font-family: 'var(--font-code)'; font-size: 10px; color: #c5a059;
+    text-shadow: 0 0 5px rgba(197, 160, 89, 0.3);
+}
+
+/* 5. BASE */
+.octo-chest-base {
+    height: 4px;
+    background: #2b201d;
+    margin: 0 2px;
+    border-radius: 0 0 2px 2px;
+}
+
+/* --- OVERRIDES FOR SUB-NODE HEIGHT --- */
+/* Force the outer node wrapper to auto height */
+[data-theme="octopath"] .node.normal {
+    height: auto !important;
+    min-height: 60px; /* Base height */
+}
+
+/* Ensure inner containers follow suit */
+.node.normal .octo-item-card {
+    height: auto !important;
+    min-height: 100%;
+    display: flex; flex-direction: column;
+}
+
+.node.normal .octo-item-bg {
+    position: absolute; inset: 0;
+    height: 100%; /* Ensure bg covers full height */
+}
+
+/* Ensure textarea allows overflow if needed, but height:auto should handle it */
+.octo-item-input {
+    overflow: hidden; /* JS handles scrollHeight, but prevent scrollbar */
+}
+
+/* Cables */
+[data-theme="octopath"] .cable-line {
+    stroke: #8B7355;
+    stroke-width: 2px;
+    stroke-dasharray: 4 4; /* Dashed map line style */
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,0.5));
+}
+
+
+/* AI Terminal Modal - 完整样式 */
+[data-theme="octopath"] .ai-terminal-modal {
+    background: #1a1816 !important;
+    border: 2px solid #c5a059 !important;
+    color: #dcd6ce !important;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8) !important;
+}
+[data-theme="octopath"] .ai-terminal-modal .modal-header {
+    background: #0f0d0c !important;
+    border-bottom: 2px solid #4a443e !important;
+}
+[data-theme="octopath"] .ai-terminal-modal .modal-title {
+    color: #c5a059 !important;
+    font-family: 'Cinzel', serif !important;
+}
+[data-theme="octopath"] .chat-bubble.user {
+    background: #3e2b26 !important;
+    color: #dcd6ce !important;
+    border: 1px solid #5c4033 !important;
+}
+[data-theme="octopath"] .chat-bubble.ai {
+    background: transparent !important;
+    color: #dcd6ce !important;
+    border-left: 2px solid #c5a059 !important;
+}
+[data-theme="octopath"] .ai-input-area {
+    background: #0f0d0c !important;
+    border-top: 1px solid #4a443e !important;
+}
+/* AI 终端内所有文字颜色 */
+[data-theme="octopath"] .ai-terminal-modal .ai-input-area span,
+[data-theme="octopath"] .ai-terminal-modal .ai-input-area div {
+    color: #a89f91 !important;
+}
+/* AI 终端内下拉框 */
+[data-theme="octopath"] .ai-terminal-modal select.n-input,
+[data-theme="octopath"] .ai-terminal-modal select {
+    background: #1a1816 !important;
+    border: 1px solid #4a443e !important;
+    color: #dcd6ce !important;
+}
+[data-theme="octopath"] .ai-terminal-modal select option {
+    background: #1a1816 !important;
+    color: #dcd6ce !important;
+}
+[data-theme="octopath"] .ai-terminal-modal textarea.n-input {
+    background: #1a1816 !important;
+    border: 1px solid #4a443e !important;
+    color: #dcd6ce !important;
+}
+[data-theme="octopath"] .ai-terminal-modal .btn {
+    background: #2b2622 !important;
+    border: 1px solid #4a443e !important;
+    color: #a89f91 !important;
+    font-family: 'Cinzel', serif !important;
+}
+[data-theme="octopath"] .ai-terminal-modal .btn:hover {
+    background: #3a322b !important;
+    color: #c5a059 !important;
+    border-color: #5c554f !important;
+}
+[data-theme="octopath"] .ai-terminal-modal .btn.primary {
+    background: #c5a059 !important;
+    color: #1a1816 !important;
+    border: 1px solid #8b7355 !important;
+}
+[data-theme="octopath"] .ai-terminal-modal .btn.primary:hover {
+    background: #d4af37 !important;
+}

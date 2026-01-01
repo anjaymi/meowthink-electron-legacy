@@ -1,0 +1,42 @@
+{
+  "id": "meowthink.tag-manager",
+  "name": {
+    "en": "Tag Manager",
+    "zh": "标签管理器"
+  },
+  "version": "1.0.0",
+  "description": {
+    "en": "Advanced tag management with grouping, filtering and statistics",
+    "zh": "高级标签管理，支持分组、筛选和统计"
+  },
+  "usage": {
+    "en": "Use command palette (Ctrl+K) to open Tag Manager, or click the tag icon in toolbar",
+    "zh": "使用命令面板 (Ctrl+K) 打开标签管理器，或点击工具栏的标签图标"
+  },
+  "author": "MeowThink",
+  "category": "builtin",
+  "main": "./index.ts",
+  "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23FF6B6B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z'/%3E%3Cpath d='M7 7h.01'/%3E%3C/svg%3E",
+  "engines": {
+    "meowthink": ">=0.50.0"
+  },
+  "permissions": ["nodes", "storage"],
+  "contributes": {
+    "commands": [
+      {
+        "id": "openTagManager",
+        "title": {
+          "en": "Open Tag Manager",
+          "zh": "打开标签管理器"
+        }
+      },
+      {
+        "id": "filterByTag",
+        "title": {
+          "en": "Filter by Tag",
+          "zh": "按标签筛选"
+        }
+      }
+    ]
+  }
+}

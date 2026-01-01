@@ -1,0 +1,25 @@
+{
+  "id": "your-name.extension-name",
+  "name": {
+    "en": "Extension Name",
+    "zh": "扩展名称"
+  },
+  "version": "1.0.0",
+  "description": {
+    "en": "A brief description of what this extension does",
+    "zh": "简要描述这个扩展的功能"
+  },
+  "usage": {
+    "en": "How to use this extension",
+    "zh": "如何使用这个扩展"
+  },
+  "author": "Your Name",
+  "homepage": "https://github.com/your-name/extension-name",
+  "category": "productivity",
+  "main": "index.ts",
+  "activationEvents": ["*"],
+  "permissions": ["nodes", "cables", "storage"],
+  "engines": {
+    "meowthink": ">=0.56.0"
+  }
+}

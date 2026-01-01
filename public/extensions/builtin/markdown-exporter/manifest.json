@@ -1,0 +1,74 @@
+{
+  "id": "meowthink.markdown-exporter",
+  "name": {
+    "en": "Markdown Document Exporter",
+    "zh": "Markdown 文档导出器"
+  },
+  "version": "1.0.0",
+  "description": {
+    "en": "Export character/scene data as structured Markdown documents with customizable templates",
+    "zh": "将角色/场景数据导出为结构化的 Markdown 文档，支持自定义模板"
+  },
+  "usage": {
+    "en": "Use Ctrl+K and search 'markdown' or 'export'. Export character sheets, scene documents, or worldbooks. Results are copied to clipboard in Markdown format.",
+    "zh": "Ctrl+K 搜索「markdown」或「导出」。功能：导出角色设定书、导出场景文档、导出世界观设定、复制为 Markdown。导出内容自动复制到剪贴板，可粘贴到任何支持 Markdown 的编辑器。"
+  },
+  "author": "MeowThink Team",
+  "category": "builtin",
+  "main": "index.ts",
+  "activationEvents": ["*"],
+  "contributes": {
+    "commands": [
+      {
+        "command": "markdownExporter.exportCharacterSheet",
+        "title": {
+          "en": "Export Character Sheet",
+          "zh": "导出角色设定书"
+        },
+        "icon": "file-text"
+      },
+      {
+        "command": "markdownExporter.exportSceneDocument",
+        "title": {
+          "en": "Export Scene Document",
+          "zh": "导出场景文档"
+        },
+        "icon": "image"
+      },
+      {
+        "command": "markdownExporter.exportWorldbook",
+        "title": {
+          "en": "Export Worldbook",
+          "zh": "导出世界观设定"
+        },
+        "icon": "book"
+      },
+      {
+        "command": "markdownExporter.copyAsMarkdown",
+        "title": {
+          "en": "Copy as Markdown",
+          "zh": "复制为 Markdown"
+        },
+        "icon": "clipboard"
+      }
+    ],
+    "menus": [
+      {
+        "command": "markdownExporter.exportCharacterSheet",
+        "location": "context.node",
+        "group": "export",
+        "order": 1
+      },
+      {
+        "command": "markdownExporter.copyAsMarkdown",
+        "location": "context.node",
+        "group": "export",
+        "order": 2
+      }
+    ]
+  },
+  "permissions": ["nodes", "clipboard", "storage"],
+  "engines": {
+    "meowthink": ">=0.56.0"
+  }
+}
